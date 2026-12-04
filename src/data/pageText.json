@@ -1,0 +1,1370 @@
+{
+  "home": {
+    "label": "Home",
+    "path": "/",
+    "sections": [
+      {
+        "title": "Hero banner",
+        "fields": [
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "{years} Years of Industry Experience • Founded in 2007"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "WORLD ART GLASS – PREMIUM ARCHITECTURAL GLASS SOLUTIONS IN HYDERABAD."
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "Hyderabad’s premier glass contractor and fabricator specializing in 100% genuine Saint-Gobain Toughened Glass, Office Glass Partitions, Black Slim Profile 45mm Cabins, Spider Glazing Facades, Frameless Shower Cubicles, and Luxury Balustrades."
+          },
+          {
+            "name": "heroPoint1",
+            "label": "Highlight 1",
+            "type": "text",
+            "value": "Free Laser Site Measurement"
+          },
+          {
+            "name": "heroPoint2",
+            "label": "Highlight 2",
+            "type": "text",
+            "value": "100% Genuine Saint-Gobain"
+          },
+          {
+            "name": "heroPoint3",
+            "label": "Highlight 3",
+            "type": "text",
+            "value": "Direct Factory Wholesale Rate"
+          },
+          {
+            "name": "heroPoint4",
+            "label": "Highlight 4",
+            "type": "text",
+            "value": "GST Tax Invoiced Billing"
+          },
+          {
+            "name": "heroVideo",
+            "label": "Background video",
+            "type": "video",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/videos/luxury_office_curved_glass_showcase.mp4"
+          },
+          {
+            "name": "heroPoster",
+            "label": "Picture shown while the video loads",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_glazing_profiles.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Client strip",
+        "fields": [
+          {
+            "name": "clientsHeading",
+            "label": "Heading",
+            "type": "textarea",
+            "value": "Trusted for Flagship Architectural Executions Across Hyderabad & Telangana"
+          }
+        ]
+      },
+      {
+        "title": "Company introduction",
+        "fields": [
+          {
+            "name": "introBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "{years} Years of Glass Engineering Mastery"
+          },
+          {
+            "name": "introTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Specialized Architectural Glass Fabricators in Hyderabad Since 2007"
+          },
+          {
+            "name": "introText1",
+            "label": "First paragraph (**word** makes it bold)",
+            "type": "textarea",
+            "value": "Started in 2007, **World Art Glass** is an established international-standard glass fabrication and contracting company headquartered in Goshamahal, Hyderabad. Over {years} years, we have mastered the art and engineering of structural glass, acoustic office partitions, black slim profiles, spider facades, and luxury residential installations."
+          },
+          {
+            "name": "introText2",
+            "label": "Second paragraph",
+            "type": "textarea",
+            "value": "We eliminate the multiple tiers of intermediary glass dealers and sub-contractors. By operating our own CNC glass edge-polishing facility and digital laser measurement crews, we provide direct wholesale factory pricing, uncompromising Saint-Gobain material authenticity, and rapid turnaround on demanding corporate fitout schedules."
+          },
+          {
+            "name": "introPoint1",
+            "label": "Point 1",
+            "type": "text",
+            "value": "100% Genuine Saint-Gobain Glass with permanent laser logos"
+          },
+          {
+            "name": "introPoint2",
+            "label": "Point 2",
+            "type": "text",
+            "value": "Free Laser Site Measurement anywhere in Hyderabad"
+          },
+          {
+            "name": "introPoint3",
+            "label": "Point 3",
+            "type": "text",
+            "value": "Dorma & Ozone Heavy-Duty Hardware with 500k-cycle tests"
+          },
+          {
+            "name": "introPoint4",
+            "label": "Point 4",
+            "type": "text",
+            "value": "Full GST Billing (GSTIN: {gstin}) with ITC credit"
+          },
+          {
+            "name": "introImage",
+            "label": "Picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/black_slim_partitions_hd.jpg"
+          },
+          {
+            "name": "introCardTitle",
+            "label": "Picture caption heading",
+            "type": "text",
+            "value": "In-House CNC Edge Polishing"
+          },
+          {
+            "name": "introCardText",
+            "label": "Picture caption",
+            "type": "text",
+            "value": "Millimeter-precision waterjet cutouts for Dorma/Ozone fittings"
+          },
+          {
+            "name": "introCardTag",
+            "label": "Picture tag",
+            "type": "text",
+            "value": "Goshamahal Works"
+          }
+        ]
+      },
+      {
+        "title": "Products & services",
+        "fields": [
+          {
+            "name": "servicesEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Specialized Architectural Portfolio"
+          },
+          {
+            "name": "servicesTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Explore Our Key Products & Services"
+          },
+          {
+            "name": "servicesText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Dedicated engineering for commercial corporate offices, retail stores, and luxury villas. Select a category below:"
+          }
+        ]
+      },
+      {
+        "title": "Saint-Gobain section",
+        "fields": [
+          {
+            "name": "sgEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Dedicated Saint-Gobain Brand Excellence"
+          },
+          {
+            "name": "sgTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "100% Genuine Saint-Gobain Architectural Glass in Hyderabad"
+          },
+          {
+            "name": "sgText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "We exclusively fabricate and install genuine Saint-Gobain glass products. Conforming strictly to IS 2553 (Part 1 & 2) and EN 12150-1 safety codes, our glass features the indelible permanent laser-engraved logo and quality batch tracking codes on every panel."
+          },
+          {
+            "name": "sgCard1Title",
+            "label": "Box 1 heading",
+            "type": "text",
+            "value": "Planilaque Evolution"
+          },
+          {
+            "name": "sgCard1Text",
+            "label": "Box 1 text",
+            "type": "textarea",
+            "value": "26+ baked high-gloss lacquered shades for luxury kitchens and wardrobes."
+          },
+          {
+            "name": "sgCard2Title",
+            "label": "Box 2 heading",
+            "type": "text",
+            "value": "ExtraClear Diamant"
+          },
+          {
+            "name": "sgCard2Text",
+            "label": "Box 2 text",
+            "type": "textarea",
+            "value": "Over 91% light transmission with zero green edge distortion for luxury retail."
+          },
+          {
+            "name": "sgCard3Title",
+            "label": "Box 3 heading",
+            "type": "text",
+            "value": "Antelio & Cool-Lite"
+          },
+          {
+            "name": "sgCard3Text",
+            "label": "Box 3 text",
+            "type": "textarea",
+            "value": "Solar control glass filtering 70%+ infrared heat to cut commercial HVAC bills."
+          },
+          {
+            "name": "sgCard4Title",
+            "label": "Box 4 heading",
+            "type": "text",
+            "value": "Mirox 4Green Mirrors"
+          },
+          {
+            "name": "sgCard4Text",
+            "label": "Box 4 text",
+            "type": "textarea",
+            "value": "Copper-free ecological mirrors that resist moisture and black edge decay."
+          },
+          {
+            "name": "sgCheckTitle",
+            "label": "Verification heading",
+            "type": "text",
+            "value": "Authenticity Verification"
+          },
+          {
+            "name": "sgCheckText",
+            "label": "Verification text",
+            "type": "textarea",
+            "value": "Before accepting glass from any vendor in Hyderabad, inspect the corner for the permanent laser-engraved Saint-Gobain hallmark. World Art Glass guarantees authenticity with official tax invoices."
+          },
+          {
+            "name": "sgImage",
+            "label": "Picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/cat_toughened_glass.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Featured projects",
+        "fields": [
+          {
+            "name": "projectsEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Verified Case Studies"
+          },
+          {
+            "name": "projectsTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Completed Architectural Projects in Hyderabad"
+          },
+          {
+            "name": "projectsText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Executed on schedule with 100% genuine Saint-Gobain glass & official GST billing."
+          }
+        ]
+      },
+      {
+        "title": "Site videos",
+        "fields": [
+          {
+            "name": "videosEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Real On-Site Videos"
+          },
+          {
+            "name": "videosTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Watch Our In-House Precision in Action"
+          },
+          {
+            "name": "videosText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Real Hyderabad job sites: from digital laser measurements and luxury curved office corridors to spider glazing facades and seamless handovers."
+          }
+        ]
+      },
+      {
+        "title": "Cost estimator",
+        "fields": [
+          {
+            "name": "estimatorEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Instant Glass Cost Estimator"
+          },
+          {
+            "name": "estimatorTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Estimate Your Glass Project in Hyderabad"
+          },
+          {
+            "name": "estimatorText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Get an instant indicative budget calculation based on your room dimensions. Contact our estimators for final laser measurements."
+          }
+        ]
+      },
+      {
+        "title": "Who we serve",
+        "fields": [
+          {
+            "name": "audienceEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Target Solutions"
+          },
+          {
+            "name": "audienceTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Who We Serve Across Hyderabad"
+          },
+          {
+            "name": "audiences",
+            "label": "Cards",
+            "type": "items",
+            "value": [
+              {
+                "title": "IT Companies & Corporates",
+                "desc": "Acoustic meeting suites, 38dB soundproof cabins, and minimalist black slim partitions across Hitec City & Gachibowli."
+              },
+              {
+                "title": "Architects & Interior Designers",
+                "desc": "Bespoke fluted glass, telescopic sliding systems, curved toughened glass, and precision CAD/DWG shop drawing support."
+              },
+              {
+                "title": "Commercial Property Developers",
+                "desc": "Turnkey structural curtain walls, spider glass elevations, and ACP cladding delivered on tight institutional schedules."
+              },
+              {
+                "title": "Retail & Commercial Showrooms",
+                "desc": "High-transparency frameless 12mm storefronts, heavy-duty Dorma patch doors, and high-security locks (as built for Jio & Peter England)."
+              },
+              {
+                "title": "Luxury Villa & Penthouse Owners",
+                "desc": "Frameless 10mm shower cubicles, SS 316 glass balustrades, Smart LED mirrors, and lacquered glass modular kitchen splashbacks."
+              }
+            ],
+            "columns": [
+              {
+                "name": "title",
+                "label": "Heading",
+                "type": "text"
+              },
+              {
+                "name": "desc",
+                "label": "Text",
+                "type": "textarea"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Reviews section",
+        "fields": [
+          {
+            "name": "reviewsEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Verified Client Trust"
+          },
+          {
+            "name": "reviewsTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "What Hyderabad Architects & Executives Say"
+          },
+          {
+            "name": "reviewsText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Over {reviews}+ verified reviews with {rating} average stars on Google."
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Book Free Site Survey & Get Quotation"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "textarea",
+            "value": "Upload your project drawings, architectural PDF, or site photos (up to 25MB). Free laser survey across Hyderabad."
+          }
+        ]
+      },
+      {
+        "title": "Map section",
+        "fields": [
+          {
+            "name": "mapEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Visit Our Workshop & Flagship Showroom"
+          },
+          {
+            "name": "mapTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "World Art Glass Location in Goshamahal, Hyderabad"
+          }
+        ]
+      }
+    ]
+  },
+  "whyUs": {
+    "label": "Why Us",
+    "path": "/why-us",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_skyscrapers.jpg"
+          },
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "Established 2007 • {years} Years of Architectural Mastery"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "World Art Glass Hyderabad – Company Profile & Trust"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "Founded in 2007, World Art Glass has grown into Hyderabad’s premier architectural glass fabrication and installation company, delivering over {projectsCount} commercial, corporate, and luxury residential projects across Telangana."
+          }
+        ]
+      },
+      {
+        "title": "Figure labels (the figures are under Home & Why Us)",
+        "fields": [
+          {
+            "name": "stat1Label",
+            "label": "Years: label",
+            "type": "text",
+            "value": "Years Industry Experience"
+          },
+          {
+            "name": "stat1Note",
+            "label": "Years: small line",
+            "type": "text",
+            "value": "Established in 2007"
+          },
+          {
+            "name": "stat2Label",
+            "label": "Installations: label",
+            "type": "text",
+            "value": "Completed Installations"
+          },
+          {
+            "name": "stat2Note",
+            "label": "Installations: small line",
+            "type": "text",
+            "value": "Offices, Malls & Villas"
+          },
+          {
+            "name": "stat3Value",
+            "label": "Third figure",
+            "type": "text",
+            "value": "100%"
+          },
+          {
+            "name": "stat3Label",
+            "label": "Third figure: label",
+            "type": "text",
+            "value": "Genuine Saint-Gobain"
+          },
+          {
+            "name": "stat3Note",
+            "label": "Third figure: small line",
+            "type": "text",
+            "value": "Laser Verified Logos"
+          },
+          {
+            "name": "stat4Label",
+            "label": "Rating: label",
+            "type": "text",
+            "value": "Verified Client Rating"
+          },
+          {
+            "name": "stat4Note",
+            "label": "Rating: small line",
+            "type": "text",
+            "value": "{reviews}+ Reviews"
+          }
+        ]
+      },
+      {
+        "title": "Company story",
+        "fields": [
+          {
+            "name": "storyEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Our Foundation & Mastery"
+          },
+          {
+            "name": "storyTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Crafting Architectural Glass Excellence Since 2007"
+          },
+          {
+            "name": "storyText1",
+            "label": "First paragraph",
+            "type": "textarea",
+            "value": "World Art Glass was established in Hyderabad in 2007 with a clear mission: to provide world-class architectural glass fabrication and installation directly to IT companies, corporate developers, architects, and luxury homeowners without intermediate distributor markups."
+          },
+          {
+            "name": "storyText2",
+            "label": "Second paragraph",
+            "type": "textarea",
+            "value": "Over the past {years} years, we have built a reputation for uncompromised engineering integrity. From our fully equipped fabrication workshop at {street}, our master technicians handle computer-controlled CNC edge polishing, automated water-jet glass cutting, and precision tempering conforming strictly to IS 2553 and EN 12150-1 international safety codes."
+          },
+          {
+            "name": "storyText3",
+            "label": "Third paragraph",
+            "type": "textarea",
+            "value": "Our landmark portfolio includes prestigious executions for commercial retail giants like Jio Stores, Peter England, and Being Human, as well as high-traffic elevations like the Hindware Experience Centre and major corporate IT office cabins throughout Hitec City and the Financial District."
+          }
+        ]
+      },
+      {
+        "title": "Workshop pictures",
+        "fields": [
+          {
+            "name": "photo1",
+            "label": "Large picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/glass_fabrication_engineering.jpg"
+          },
+          {
+            "name": "photo1Caption",
+            "label": "Large picture caption",
+            "type": "text",
+            "value": "In-House CNC Edge Polishing & Processing"
+          },
+          {
+            "name": "photo2",
+            "label": "Second picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/storefront_real.jpg"
+          },
+          {
+            "name": "photo2Caption",
+            "label": "Second picture caption",
+            "type": "text",
+            "value": "Flagship Showroom"
+          },
+          {
+            "name": "photo3",
+            "label": "Third picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/architectural_glass_craftsmanship.jpg"
+          },
+          {
+            "name": "photo3Caption",
+            "label": "Third picture caption",
+            "type": "text",
+            "value": "Laser Measuring & Fitting"
+          }
+        ]
+      },
+      {
+        "title": "Why choose us",
+        "fields": [
+          {
+            "name": "pillarsEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Why Choose World Art Glass"
+          },
+          {
+            "name": "pillarsTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "The 4 Pillars of Our {yearsCount}-Year Reputation"
+          },
+          {
+            "name": "pillar1Title",
+            "label": "Reason 1 heading",
+            "type": "text",
+            "value": "100% Genuine Saint-Gobain"
+          },
+          {
+            "name": "pillar1Text",
+            "label": "Reason 1 text",
+            "type": "textarea",
+            "value": "Permanent laser-etched trademark on every sheet with official batch authenticity codes and full GST tax invoices."
+          },
+          {
+            "name": "pillar2Title",
+            "label": "Reason 2 heading",
+            "type": "text",
+            "value": "Free Laser Site Survey"
+          },
+          {
+            "name": "pillar2Text",
+            "label": "Reason 2 text",
+            "type": "textarea",
+            "value": "Digital laser measurements anywhere in Hyderabad ensure millimetric precision, eliminating on-site fitting gaps."
+          },
+          {
+            "name": "pillar3Title",
+            "label": "Reason 3 heading",
+            "type": "text",
+            "value": "Direct Factory Wholesale"
+          },
+          {
+            "name": "pillar3Text",
+            "label": "Reason 3 text",
+            "type": "textarea",
+            "value": "Fabricate directly in our Hyderabad facility, eliminating middleman distributor commissions for unbeatable value."
+          },
+          {
+            "name": "pillar4Title",
+            "label": "Reason 4 heading",
+            "type": "text",
+            "value": "Master In-House Installers"
+          },
+          {
+            "name": "pillar4Text",
+            "label": "Reason 4 text",
+            "type": "textarea",
+            "value": "We never sub-contract your project. Our full-time veteran technicians ensure spotless, damage-free execution."
+          }
+        ]
+      },
+      {
+        "title": "Reviews and FAQs headings",
+        "fields": [
+          {
+            "name": "reviewsEyebrow",
+            "label": "Reviews: small heading",
+            "type": "text",
+            "value": "Client Reviews & Testimonials"
+          },
+          {
+            "name": "reviewsTitle",
+            "label": "Reviews: heading",
+            "type": "text",
+            "value": "Trusted by IT Companies, Architects & Villa Owners"
+          },
+          {
+            "name": "reviewsText",
+            "label": "Reviews: text",
+            "type": "textarea",
+            "value": "Over {reviews}+ verified reviews with an average {rating}-star rating across Hyderabad."
+          },
+          {
+            "name": "faqEyebrow",
+            "label": "FAQs: small heading",
+            "type": "text",
+            "value": "Clear Answers"
+          },
+          {
+            "name": "faqTitle",
+            "label": "FAQs: heading",
+            "type": "text",
+            "value": "Frequently Asked Questions"
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Connect with Our Senior Glass Engineers"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "text",
+            "value": "Book a free digital laser survey or request a project quotation."
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "path": "/contact",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_skyscrapers.jpg"
+          },
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "Direct Factory Workshop & Showroom"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "Connect with World Art Glass Hyderabad"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "Book your 100% free digital laser site survey anywhere across Hyderabad or visit our flagship concept showroom and CNC workshop at Goshamahal."
+          }
+        ]
+      },
+      {
+        "title": "Business information",
+        "fields": [
+          {
+            "name": "infoEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Get in Touch"
+          },
+          {
+            "name": "infoTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Official Business Information"
+          },
+          {
+            "name": "gstNote",
+            "label": "Line under the GSTIN",
+            "type": "text",
+            "value": "Full tax invoicing & corporate ITC input tax credit available."
+          },
+          {
+            "name": "areasTitle",
+            "label": "Service areas: heading",
+            "type": "text",
+            "value": "Free Laser Site Measurement Across:"
+          },
+          {
+            "name": "areas",
+            "label": "Service areas (one per line)",
+            "type": "lines",
+            "value": "Hitec City\nGachibowli\nMadhapur\nFinancial District\nJubilee Hills\nBanjara Hills\nKondapur\nNanakramguda\nSecunderabad\nBegumpet\nKukatpally\nManikonda\nSomajiguda\nAmeerpet\nGoshamahal\nNampally"
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Book Free Site Measurement & Get Quotation"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "textarea",
+            "value": "Upload your architectural drawings, floor plan, or project photos (PDF/DWG up to 25MB)."
+          }
+        ]
+      },
+      {
+        "title": "Map section",
+        "fields": [
+          {
+            "name": "mapEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Visit Our Workshop & Flagship Showroom"
+          },
+          {
+            "name": "mapTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "World Art Glass Location in Goshamahal, Hyderabad"
+          }
+        ]
+      }
+    ]
+  },
+  "services": {
+    "label": "Services list",
+    "path": "/services",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_glazing_profiles.jpg"
+          },
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "{services} Specialized Architectural Services"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "Architectural Glass Solutions in Hyderabad"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "From acoustic IT office partitions and black slim profile grids to grand spider glass facades and bespoke Saint-Gobain lacquered glass. Engineered with 100% genuine Saint-Gobain glass and Dorma/Ozone hardware."
+          }
+        ]
+      },
+      {
+        "title": "Catalog",
+        "fields": [
+          {
+            "name": "catalogEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Specialized Catalog"
+          },
+          {
+            "name": "catalogTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Explore Our {services} Core Glass Solutions"
+          }
+        ]
+      },
+      {
+        "title": "Glass comparison table",
+        "fields": [
+          {
+            "name": "guideEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Technical Selection Guide"
+          },
+          {
+            "name": "guideTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Selecting the Right Glass Thickness & Type"
+          },
+          {
+            "name": "guideText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Our engineering team helps architects and contractors select optimal glass specifications based on structural span, height, and acoustic targets."
+          },
+          {
+            "name": "column1",
+            "label": "Column 1 heading",
+            "type": "text",
+            "value": "Glass Format"
+          },
+          {
+            "name": "column2",
+            "label": "Column 2 heading",
+            "type": "text",
+            "value": "Recommended Thickness"
+          },
+          {
+            "name": "column3",
+            "label": "Column 3 heading",
+            "type": "text",
+            "value": "Acoustic Reduction"
+          },
+          {
+            "name": "column4",
+            "label": "Column 4 heading",
+            "type": "text",
+            "value": "Primary Architectural Application"
+          },
+          {
+            "name": "column5",
+            "label": "Column 5 heading",
+            "type": "text",
+            "value": "Compliance Standard"
+          },
+          {
+            "name": "comparison",
+            "label": "Table rows",
+            "type": "items",
+            "value": [
+              {
+                "format": "Standard Toughened Glass",
+                "thickness": "8mm / 10mm",
+                "acoustic": "30dB - 34dB",
+                "use": "Standard office partitions, shower enclosures, cabinet doors",
+                "standard": "IS 2553 (Part 1)"
+              },
+              {
+                "format": "Heavy Toughened Glass",
+                "thickness": "12mm Saint-Gobain",
+                "acoustic": "34dB - 38dB",
+                "use": "Full-height IT cabins (10-12ft), frameless main doors, glass railings",
+                "standard": "EN 12150-1"
+              },
+              {
+                "format": "Acoustic Laminated Glass",
+                "thickness": "11.52mm / 13.52mm PVB",
+                "acoustic": "38dB - 42dB",
+                "use": "Confidential boardrooms, audio suites, high-rise villa balcony railings",
+                "standard": "IS 2553 (Part 2)"
+              },
+              {
+                "format": "Double Glazed Units (DGU)",
+                "thickness": "24mm (6mm + 12A + 6mm)",
+                "acoustic": "40dB - 45dB",
+                "use": "Commercial structural glazing, exterior facades, energy-saving curtain walls",
+                "standard": "IGCC Certified"
+              },
+              {
+                "format": "Point-Fixed Spider Glass",
+                "thickness": "12mm / 15mm / 19mm",
+                "acoustic": "Structural Grade",
+                "use": "Grand commercial atriums, automobile showroom elevations, airport entries",
+                "standard": "NBC Wind Load Verified"
+              }
+            ],
+            "columns": [
+              {
+                "name": "format",
+                "label": "Glass format",
+                "type": "text"
+              },
+              {
+                "name": "thickness",
+                "label": "Thickness",
+                "type": "text"
+              },
+              {
+                "name": "acoustic",
+                "label": "Acoustic reduction",
+                "type": "text"
+              },
+              {
+                "name": "use",
+                "label": "Application",
+                "type": "textarea"
+              },
+              {
+                "name": "standard",
+                "label": "Standard",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Request a Free Quotation & Site Measurement"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "textarea",
+            "value": "Upload your architectural drawings (PDF/DWG) or book a free digital laser survey anywhere in Hyderabad."
+          }
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "label": "Projects list",
+    "path": "/projects",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_skyscrapers.jpg"
+          },
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "{projects} Verified Installations in Hyderabad"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "Real Architectural Projects Across Hyderabad"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "Explore verified case studies executed with 100% genuine Saint-Gobain glass for leading retail chains like Jio Stores, Peter England, Being Human, commercial landmarks like Hindware Experience Centre, and premier IT companies in Hitec City."
+          }
+        ]
+      },
+      {
+        "title": "Case studies",
+        "fields": [
+          {
+            "name": "listTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Completed on Schedule with Official GST Billing"
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Inquire for Your Commercial or Residential Project"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "textarea",
+            "value": "Upload your project drawings (PDF/DWG) or book a free site survey anywhere across Hyderabad."
+          }
+        ]
+      }
+    ]
+  },
+  "gallery": {
+    "label": "Gallery",
+    "path": "/gallery",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_luxury_terrace_v2.jpg"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "Architectural Glass Project & Site Gallery"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "Browse real Hyderabad site photographs and walkthrough videos of our Saint-Gobain Toughened Glass partitions, spider glass facades, frameless & black-profile shower cubicles, designer glass doors, sliding wardrobes, and railings — organised project by project."
+          }
+        ]
+      },
+      {
+        "title": "Videos",
+        "fields": [
+          {
+            "name": "videosEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Verified Site Documentation"
+          },
+          {
+            "name": "videosText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Tap any video card to launch full-screen interactive player with sound or request a similar design."
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Book a Free Laser Site Survey in Hyderabad"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "textarea",
+            "value": "Upload your architectural floor plans or design references (PDF/DWG up to 25MB)."
+          }
+        ]
+      }
+    ]
+  },
+  "saintGobain": {
+    "label": "Saint-Gobain",
+    "path": "/saint-gobain",
+    "sections": [
+      {
+        "title": "Top banner",
+        "fields": [
+          {
+            "name": "heroImage",
+            "label": "Background picture",
+            "type": "image",
+            "value": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/hero_glazing_profiles.jpg"
+          },
+          {
+            "name": "heroBadge",
+            "label": "Small badge",
+            "type": "text",
+            "value": "100% Genuine Saint-Gobain Stock Guaranteed"
+          },
+          {
+            "name": "heroTitle",
+            "label": "Main heading",
+            "type": "text",
+            "value": "Saint-Gobain Glass Solutions in Hyderabad"
+          },
+          {
+            "name": "heroText",
+            "label": "Text under the heading",
+            "type": "textarea",
+            "value": "World Art Glass Hyderabad is a leading direct fabricator and installer of genuine Saint-Gobain architectural glass products. Every glass panel comes with authentic permanent laser-etched logos, official batch traceability, and full GST billing."
+          }
+        ]
+      },
+      {
+        "title": "How to verify",
+        "fields": [
+          {
+            "name": "verifyEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Authenticity Assurance"
+          },
+          {
+            "name": "verifyTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "How to Verify Genuine Saint-Gobain Glass"
+          },
+          {
+            "name": "verifyText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "We maintain 100% transparency. As experienced fabricators in Hyderabad since 2007, we ensure every customer receives authentic glass verified through three layers."
+          },
+          {
+            "name": "step1Title",
+            "label": "Step 1 heading",
+            "type": "text",
+            "value": "Permanent Laser Logo"
+          },
+          {
+            "name": "step1Text",
+            "label": "Step 1 text",
+            "type": "textarea",
+            "value": "Every panel features an indelible Saint-Gobain laser hallmark engraved into the corner that cannot be scraped or washed off."
+          },
+          {
+            "name": "step2Title",
+            "label": "Step 2 heading",
+            "type": "text",
+            "value": "Factory Batch Code"
+          },
+          {
+            "name": "step2Text",
+            "label": "Step 2 text",
+            "type": "textarea",
+            "value": "Authentic tempering date, batch code, and glass thickness markings printed on the factory label of each shipment."
+          },
+          {
+            "name": "step3Title",
+            "label": "Step 3 heading",
+            "type": "text",
+            "value": "Official GST Invoice"
+          },
+          {
+            "name": "step3Text",
+            "label": "Step 3 text",
+            "type": "textarea",
+            "value": "We issue 100% compliant GST tax invoices (GSTIN: {gstin}) specifying the exact Saint-Gobain glass grade."
+          }
+        ]
+      },
+      {
+        "title": "Products",
+        "fields": [
+          {
+            "name": "productsEyebrow",
+            "label": "Small heading",
+            "type": "text",
+            "value": "Product Portfolio"
+          },
+          {
+            "name": "productsTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Available Genuine Saint-Gobain Architectural Glass"
+          },
+          {
+            "name": "productsText",
+            "label": "Text",
+            "type": "textarea",
+            "value": "Cut, polished, and processed to millimetric precision at our Hyderabad CNC processing workshop."
+          },
+          {
+            "name": "products",
+            "label": "Products",
+            "type": "items",
+            "value": [
+              {
+                "name": "Saint-Gobain Clear Float & Toughened Glass",
+                "category": "Structural Safety Glass",
+                "thicknesses": "5mm, 6mm, 8mm, 10mm, 12mm, 15mm, 19mm",
+                "desc": "The benchmark architectural safety glass in India. Engineered for high structural load bearing, wind deflection resistance, and clean cubic granule fragmentation upon extreme breakage.",
+                "features": "IS 2553 & EN 12150-1 thermal tempering compliance\nPermanent laser-engraved Saint-Gobain trademark logo\nHigh impact resistance (4-5x stronger than standard glass)\nUsed in commercial office cabins, doors, and facades",
+                "image": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/cat_toughened_glass.jpg"
+              },
+              {
+                "name": "Saint-Gobain ExtraClear Diamant (Low-Iron)",
+                "category": "Ultra-Clear Luxury Glass",
+                "thicknesses": "8mm, 10mm, 12mm, 15mm",
+                "desc": "Manufactured with low iron oxide content, Saint-Gobain Diamant delivers absolute optical purity and crystal transparency, making it the premier choice for luxury retail display windows and frameless balustrades.",
+                "features": "Over 91% visible light transmission (VLT)\nEliminates unsightly greenish edge tint of standard glass\nTrue optical color neutrality for apparel & jewelry retail\nFavored by premier interior architects for luxury villas",
+                "image": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/storefront_real_hd.jpg"
+              },
+              {
+                "name": "Saint-Gobain Planilaque Evolution (Lacquered)",
+                "category": "Decorative Color Glass",
+                "thicknesses": "4mm, 5mm, 6mm, 8mm",
+                "desc": "The definitive solution for modern modular kitchen splashbacks, designer wardrobe shutters, corporate dry-erase marker boards, and elevator lobby wall paneling.",
+                "features": "26+ contemporary high-gloss baked color shades\nLead-free, VOC-compliant industrial baked lacquer\n100% moisture-resistant and steam-proof\nNon-porous, grout-free, wipes clean of oil and grease",
+                "image": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/cat_stained_designer_glass.jpg"
+              },
+              {
+                "name": "Saint-Gobain Antelio & Cool-Lite (Solar Control)",
+                "category": "Energy-Saving Facade Glass",
+                "thicknesses": "6mm, 8mm, DGU (Double Glazed Units)",
+                "desc": "High-performance solar control coated glass specifically engineered for the hot Hyderabad climate, keeping commercial corporate towers and retail complexes naturally luminous and energy efficient.",
+                "features": "Advanced pyrolytic and magnetron solar control coatings\nRejects up to 72% of solar infrared heat ingress\nLowers commercial air conditioning power bills by up to 30%\nAvailable in Neutral, Silver, Blue, and Green reflective tones",
+                "image": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/cat_acp_structural_glazing.jpg"
+              },
+              {
+                "name": "Saint-Gobain Mirox 4Green (Eco-Mirrors)",
+                "category": "High-Definition Mirrors",
+                "thicknesses": "5mm",
+                "desc": "A revolutionary copper-free ecological mirror that resists humidity, steam, and everyday cleaning chemicals without developing the black perimeter oxidation common in ordinary mirrors.",
+                "features": "100% Copper-free and lead-free ecological backing\n3x more resistant to bathroom edge corrosion and black spots\nUnmatched high-definition optical reflection\nPerfect base for custom capacitive touch smart LED vanity mirrors",
+                "image": "https://ik.imagekit.io/igzhba9oh/worldartglass/images/cat_led_mirrors.jpg"
+              }
+            ],
+            "columns": [
+              {
+                "name": "name",
+                "label": "Name",
+                "type": "text"
+              },
+              {
+                "name": "category",
+                "label": "Category",
+                "type": "text"
+              },
+              {
+                "name": "thicknesses",
+                "label": "Thickness",
+                "type": "text"
+              },
+              {
+                "name": "desc",
+                "label": "Description",
+                "type": "textarea"
+              },
+              {
+                "name": "features",
+                "label": "Features (one per line)",
+                "type": "lines"
+              },
+              {
+                "name": "image",
+                "label": "Picture",
+                "type": "image"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Enquiry form",
+        "fields": [
+          {
+            "name": "formTitle",
+            "label": "Heading",
+            "type": "text",
+            "value": "Request Genuine Saint-Gobain Glass Quotation"
+          },
+          {
+            "name": "formSubtitle",
+            "label": "Line below the heading",
+            "type": "text",
+            "value": "Upload your BOQ or schedule a free site survey in Hyderabad."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import { WhatsAppIcon } from "./Navbar";
-import { X, MessageCircle } from "lucide-react";
+import { X } from "lucide-react";
+import { useSite } from "@/components/ContentProvider";
 
 export default function FloatingWhatsApp() {
+  const site = useSite();
   const [showTooltip, setShowTooltip] = useState(true);
 
   return (
@@ -29,7 +31,7 @@ export default function FloatingWhatsApp() {
 
       {/* Floating Action Button */}
       <a
-        href="https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20am%20visiting%20your%20website%20and%20need%20a%20quotation%20for%20architectural%20glass%20solutions."
+        href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20am%20visiting%20your%20website%20and%20need%20a%20quotation%20for%20architectural%20glass%20solutions.`}
         target="_blank"
         rel="noopener noreferrer"
         className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl shadow-[#25D366]/40 transition-all duration-300 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"

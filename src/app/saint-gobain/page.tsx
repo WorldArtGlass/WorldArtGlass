@@ -20,6 +20,8 @@ import {
   ExternalLink,
   ChevronRight
 } from "lucide-react";
+import { getPageText, getSettings } from "@/lib/content";
+import { jsonLdHtml, siteInfo } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Genuine Saint-Gobain Glass Dealer & Fabricator in Hyderabad | World Art Glass",
@@ -34,75 +36,17 @@ export const metadata: Metadata = {
   ],
 };
 
-const SAINT_GOBAIN_PRODUCTS = [
-  {
-    name: "Saint-Gobain Clear Float & Toughened Glass",
-    thicknesses: "5mm, 6mm, 8mm, 10mm, 12mm, 15mm, 19mm",
-    category: "Structural Safety Glass",
-    image: "/images/cat_toughened_glass.jpg",
-    features: [
-      "IS 2553 & EN 12150-1 thermal tempering compliance",
-      "Permanent laser-engraved Saint-Gobain trademark logo",
-      "High impact resistance (4-5x stronger than standard glass)",
-      "Used in commercial office cabins, doors, and facades"
-    ],
-    desc: "The benchmark architectural safety glass in India. Engineered for high structural load bearing, wind deflection resistance, and clean cubic granule fragmentation upon extreme breakage."
-  },
-  {
-    name: "Saint-Gobain ExtraClear Diamant (Low-Iron)",
-    thicknesses: "8mm, 10mm, 12mm, 15mm",
-    category: "Ultra-Clear Luxury Glass",
-    image: "/images/storefront_real_hd.jpg",
-    features: [
-      "Over 91% visible light transmission (VLT)",
-      "Eliminates unsightly greenish edge tint of standard glass",
-      "True optical color neutrality for apparel & jewelry retail",
-      "Favored by premier interior architects for luxury villas"
-    ],
-    desc: "Manufactured with low iron oxide content, Saint-Gobain Diamant delivers absolute optical purity and crystal transparency, making it the premier choice for luxury retail display windows and frameless balustrades."
-  },
-  {
-    name: "Saint-Gobain Planilaque Evolution (Lacquered)",
-    thicknesses: "4mm, 5mm, 6mm, 8mm",
-    category: "Decorative Color Glass",
-    image: "/images/cat_stained_designer_glass.jpg",
-    features: [
-      "26+ contemporary high-gloss baked color shades",
-      "Lead-free, VOC-compliant industrial baked lacquer",
-      "100% moisture-resistant and steam-proof",
-      "Non-porous, grout-free, wipes clean of oil and grease"
-    ],
-    desc: "The definitive solution for modern modular kitchen splashbacks, designer wardrobe shutters, corporate dry-erase marker boards, and elevator lobby wall paneling."
-  },
-  {
-    name: "Saint-Gobain Antelio & Cool-Lite (Solar Control)",
-    thicknesses: "6mm, 8mm, DGU (Double Glazed Units)",
-    category: "Energy-Saving Facade Glass",
-    image: "/images/cat_acp_structural_glazing.jpg",
-    features: [
-      "Advanced pyrolytic and magnetron solar control coatings",
-      "Rejects up to 72% of solar infrared heat ingress",
-      "Lowers commercial air conditioning power bills by up to 30%",
-      "Available in Neutral, Silver, Blue, and Green reflective tones"
-    ],
-    desc: "High-performance solar control coated glass specifically engineered for the hot Hyderabad climate, keeping commercial corporate towers and retail complexes naturally luminous and energy efficient."
-  },
-  {
-    name: "Saint-Gobain Mirox 4Green (Eco-Mirrors)",
-    thicknesses: "5mm",
-    category: "High-Definition Mirrors",
-    image: "/images/cat_led_mirrors.jpg",
-    features: [
-      "100% Copper-free and lead-free ecological backing",
-      "3x more resistant to bathroom edge corrosion and black spots",
-      "Unmatched high-definition optical reflection",
-      "Perfect base for custom capacitive touch smart LED vanity mirrors"
-    ],
-    desc: "A revolutionary copper-free ecological mirror that resists humidity, steam, and everyday cleaning chemicals without developing the black perimeter oxidation common in ordinary mirrors."
-  }
-];
-
-export default function SaintGobainPage() {
+export default async function SaintGobainPage() {
+  const site = siteInfo(await getSettings());
+  const { t, items } = await getPageText("saintGobain");
+  const products = items.products.map(({ name, category, thicknesses, desc, image, features }) => ({
+    name,
+    category,
+    thicknesses,
+    desc,
+    image,
+    features: (features ?? "").split("\n").filter(Boolean),
+  }));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -116,7 +60,7 @@ export default function SaintGobainPage() {
     provider: {
       "@type": "HomeAndConstructionBusiness",
       name: "World Art Glass Hyderabad",
-      telephone: "+91-9985597294",
+      telephone: site.phoneNumber,
       url: "https://www.worldartglass.net",
     },
   };
@@ -125,7 +69,7 @@ export default function SaintGobainPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
       />
       <Navbar />
 
@@ -133,7 +77,7 @@ export default function SaintGobainPage() {
       <section className="relative bg-[#0B1B2B] text-white overflow-hidden pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/hero_glazing_profiles.jpg"
+            src={t.heroImage}
             alt="Saint-Gobain Glass Hyderabad"
             fill
             className="object-cover object-center opacity-30 mix-blend-luminosity"
@@ -153,15 +97,15 @@ export default function SaintGobainPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-4 backdrop-blur-md">
               <ShieldCheck className="w-3.5 h-3.5" />
-              100% Genuine Saint-Gobain Stock Guaranteed
+              {t.heroBadge}
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-              Saint-Gobain Glass Solutions in Hyderabad
+              {t.heroTitle}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
-              World Art Glass Hyderabad is a leading direct fabricator and installer of genuine Saint-Gobain architectural glass products. Every glass panel comes with authentic permanent laser-etched logos, official batch traceability, and full GST billing.
+              {t.heroText}
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -172,7 +116,7 @@ export default function SaintGobainPage() {
                 <span>View Available Products</span>
               </a>
               <a
-                href="https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20want%20to%20verify%20and%20purchase%20genuine%20Saint-Gobain%20toughened%20glass%20in%20Hyderabad."
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20want%20to%20verify%20and%20purchase%20genuine%20Saint-Gobain%20toughened%20glass%20in%20Hyderabad.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg transition"
@@ -191,13 +135,13 @@ export default function SaintGobainPage() {
           <div className="bg-[#0B1B2B] text-white rounded-2xl p-6 sm:p-8 border border-[#D4AF37]/35 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div className="md:col-span-1 border-b md:border-b-0 md:border-r border-white/15 pb-4 md:pb-0 md:pr-6">
               <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider mb-1">
-                Authenticity Assurance
+                {t.verifyEyebrow}
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-white">
-                How to Verify Genuine Saint-Gobain Glass
+                {t.verifyTitle}
               </h2>
               <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                We maintain 100% transparency. As experienced fabricators in Hyderabad since 2007, we ensure every customer receives authentic glass verified through three layers.
+                {t.verifyText}
               </p>
             </div>
 
@@ -206,9 +150,9 @@ export default function SaintGobainPage() {
                 <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold text-sm">
                   1
                 </div>
-                <h4 className="font-bold text-white text-sm">Permanent Laser Logo</h4>
+                <h4 className="font-bold text-white text-sm">{t.step1Title}</h4>
                 <p className="text-slate-300 leading-relaxed">
-                  Every panel features an indelible Saint-Gobain laser hallmark engraved into the corner that cannot be scraped or washed off.
+                  {t.step1Text}
                 </p>
               </div>
 
@@ -216,9 +160,9 @@ export default function SaintGobainPage() {
                 <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold text-sm">
                   2
                 </div>
-                <h4 className="font-bold text-white text-sm">Factory Batch Code</h4>
+                <h4 className="font-bold text-white text-sm">{t.step2Title}</h4>
                 <p className="text-slate-300 leading-relaxed">
-                  Authentic tempering date, batch code, and glass thickness markings printed on the factory label of each shipment.
+                  {t.step2Text}
                 </p>
               </div>
 
@@ -226,9 +170,9 @@ export default function SaintGobainPage() {
                 <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center font-bold text-sm">
                   3
                 </div>
-                <h4 className="font-bold text-white text-sm">Official GST Invoice</h4>
+                <h4 className="font-bold text-white text-sm">{t.step3Title}</h4>
                 <p className="text-slate-300 leading-relaxed">
-                  We issue 100% compliant GST tax invoices (GSTIN: 36GPSPS7449Q1ZB) specifying the exact Saint-Gobain glass grade.
+                  {t.step3Text}
                 </p>
               </div>
             </div>
@@ -242,18 +186,18 @@ export default function SaintGobainPage() {
           
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-              Product Portfolio
+              {t.productsEyebrow}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B] mt-1">
-              Available Genuine Saint-Gobain Architectural Glass
+              {t.productsTitle}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Cut, polished, and processed to millimetric precision at our Hyderabad CNC processing workshop.
+              {t.productsText}
             </p>
           </div>
 
           <div className="space-y-8">
-            {SAINT_GOBAIN_PRODUCTS.map((prod, index) => (
+            {products.map((prod, index) => (
               <div
                 key={index}
                 className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition grid grid-cols-1 lg:grid-cols-12 items-center"
@@ -301,7 +245,7 @@ export default function SaintGobainPage() {
                       Direct Wholesale &amp; Custom Turnkey Installation
                     </span>
                     <a
-                      href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20pricing%20for%20${encodeURIComponent(prod.name)}.`}
+                      href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20pricing%20for%20${encodeURIComponent(prod.name)}.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition"
@@ -322,8 +266,8 @@ export default function SaintGobainPage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-100">
         <div className="max-w-4xl mx-auto">
           <EnquiryForm
-            title="Request Genuine Saint-Gobain Glass Quotation"
-            subtitle="Upload your BOQ or schedule a free site survey in Hyderabad."
+            title={t.formTitle}
+            subtitle={t.formSubtitle}
             sourcePage="Saint-Gobain Glass Dedicated Page"
           />
         </div>

@@ -7,7 +7,8 @@ import Navbar, { WhatsAppIcon } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import EnquiryForm from "@/components/EnquiryForm";
-import { ALL_SERVICES, getServiceBySlug } from "@/data/servicesData";
+import { getServices, getSettings } from "@/lib/content";
+import { siteInfo } from "@/lib/site";
 import {
   Sparkles,
   CheckCircle2,
@@ -28,14 +29,14 @@ interface ServicePageProps {
 }
 
 export async function generateStaticParams() {
-  return ALL_SERVICES.map((service) => ({
+  return (await getServices()).map((service) => ({
     slug: service.slug,
   }));
 }
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = (await getServices()).find((item) => item.slug === slug);
 
   if (!service) {
     return {
@@ -67,8 +68,10 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
+  const site = siteInfo(await getSettings());
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const ALL_SERVICES = await getServices();
+  const service = ALL_SERVICES.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();
@@ -81,7 +84,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     "@type": "Product",
     name: `${service.title} in Hyderabad`,
     description: service.metaDescription,
-    image: `https://www.worldartglass.net${service.heroImage}`,
+    image: new URL(service.heroImage, "https://www.worldartglass.net").href,
     brand: {
       "@type": "Brand",
       name: "Saint-Gobain / World Art Glass",
@@ -97,7 +100,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     provider: {
       "@type": "HomeAndConstructionBusiness",
       name: "World Art Glass Hyderabad",
-      telephone: "+91-9985597294",
+      telephone: site.phoneNumber,
       url: "https://www.worldartglass.net",
     },
   };
@@ -106,7 +109,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Navbar />
 
@@ -150,7 +153,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {/* Quick Action Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}%20for%20my%20project%20in%20Hyderabad.%20Please%20share%20quotation.`}
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}%20for%20my%20project%20in%20Hyderabad.%20Please%20share%20quotation.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5"
@@ -167,11 +170,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </a>
 
               <a
-                href="tel:+919985597294"
+                href={site.phoneHref}
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm px-4 py-3 rounded-xl transition"
               >
                 <Phone className="w-4 h-4 text-[#D4AF37]" />
-                <span className="hidden sm:inline">Call Now: +91 99855 97294</span>
+                <span className="hidden sm:inline">Call Now: {site.phone}</span>
                 <span className="sm:hidden">Call Now</span>
               </a>
             </div>
@@ -392,8 +395,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           </div>
 
-          {/* Right Column (4 cols): Sticky Quote Form with File Upload */}
-          <div className="lg:col-span-4 sticky top-24 space-y-6" id="enquiry-section">
+          {/* Right Column (4 cols): Quote Form with File Upload */}
+          <div className="lg:col-span-4 space-y-6" id="enquiry-section">
             <EnquiryForm
               defaultService={service.title}
               sourcePage={`${service.title} Detail Page`}
@@ -408,10 +411,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 Speak directly with our Chief Glass Technical Consultant for structural calculations and architect specifications.
               </p>
               <a
-                href="tel:+919985597294"
+                href={site.phoneHref}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#0B1B2B] hover:bg-[#17364b] text-white font-bold text-xs py-3 rounded-xl transition"
               >
-                <Phone className="w-4 h-4 text-[#D4AF37]" /> +91 99855 97294
+                <Phone className="w-4 h-4 text-[#D4AF37]" /> {site.phone}
               </a>
             </div>
           </div>

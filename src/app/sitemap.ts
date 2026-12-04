@@ -1,8 +1,8 @@
 import { MetadataRoute } from "next";
-import { ALL_SERVICES } from "@/data/servicesData";
-import { ALL_PROJECTS } from "@/data/projectsData";
+import { getProjects, getServices } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [ALL_PROJECTS, ALL_SERVICES] = await Promise.all([getProjects(), getServices()]);
   const baseUrl = "https://www.worldartglass.net";
   const lastModified = new Date();
 

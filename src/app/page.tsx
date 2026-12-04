@@ -9,8 +9,9 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import EnquiryForm from "@/components/EnquiryForm";
 import EnquiryModal from "@/components/EnquiryModal";
-import { ALL_SERVICES } from "@/data/servicesData";
-import { ALL_PROJECTS } from "@/data/projectsData";
+import { useContent, usePageText, useSite } from "@/components/ContentProvider";
+import { CLIENT_COLORS } from "@/data/highlights";
+import { bold } from "@/lib/bold";
 import {
   Phone,
   MapPin,
@@ -35,12 +36,15 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
+  const site = useSite();
+  const { t, items } = usePageText("home");
+  const { services: ALL_SERVICES, projects: ALL_PROJECTS, highlights } = useContent();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalService, setModalService] = useState("Office Glass Partitions");
   const [activeServiceTab, setActiveServiceTab] = useState<string>("commercial");
 
   // Calculator State
-  const [calcService, setCalcService] = useState("office-partition");
+  const [calcService, setCalcService] = useState(0);
   const [calcWidth, setCalcWidth] = useState<number>(10);
   const [calcHeight, setCalcHeight] = useState<number>(8.5);
   const [calcGlassType, setCalcGlassType] = useState<string>("10mm-toughened");
@@ -51,22 +55,10 @@ export default function HomePage() {
   };
 
   // Calculator Logic
+  const calcRate = highlights.rates[calcService] ?? highlights.rates[0];
   const calculateEstimate = () => {
     const area = (calcWidth || 0) * (calcHeight || 0);
-    let ratePerSqFt = 240;
-
-    if (calcService === "office-partition") {
-      ratePerSqFt = calcGlassType === "12mm-toughened" ? 280 : 230;
-    } else if (calcService === "black-slim-partition") {
-      ratePerSqFt = calcGlassType === "12mm-toughened" ? 380 : 330;
-    } else if (calcService === "shower-cubicle") {
-      ratePerSqFt = 360;
-    } else if (calcService === "glass-railing") {
-      ratePerSqFt = 480;
-    } else if (calcService === "toughened-supply") {
-      ratePerSqFt = calcGlassType === "12mm-toughened" ? 180 : 140;
-    }
-
+    const ratePerSqFt = (calcGlassType === "12mm-toughened" ? calcRate?.rate12 : null) ?? calcRate?.rate ?? 0;
     const total = Math.round(area * ratePerSqFt);
     return { area: Math.round(area), total, rate: ratePerSqFt };
   };
@@ -86,86 +78,27 @@ export default function HomePage() {
 
   const featuredProjects = ALL_PROJECTS.slice(0, 6);
 
-  const testimonials = [
-    {
-      name: "Sandeep Reddy",
-      company: "Tech Mahindra Partner Facility",
-      location: "Hitec City, Hyderabad",
-      rating: 5,
-      review:
-        "World Art Glass installed over 3,500 sq.ft of 12mm Saint-Gobain acoustic glass partitions for our IT corporate cabins in Hitec City. The acoustic isolation is outstanding, and their team completed the handover 2 days ahead of schedule with full GST documentation.",
-      service: "Office Glass Partitions"
-    },
-    {
-      name: "Kavitha Nambiar",
-      company: "Studio Artha Architects",
-      location: "Banjara Hills, Hyderabad",
-      rating: 5,
-      review:
-        "As an interior architect, I am extremely particular about sightlines and finishes. World Art Glass's 45mm matte black slim profile partitions and fluted telescopic doors for our luxury villa project were executed with millimeter precision. Highly recommended!",
-      service: "Black Slim Partitions & Fluted Glass"
-    },
-    {
-      name: "Mohammed Imran",
-      company: "Prime Commercial Properties",
-      location: "Gachibowli, Hyderabad",
-      rating: 5,
-      review:
-        "We hired World Art Glass for structural spider glazing and ACP cladding on our commercial showroom front. Their factory-direct pricing saved us nearly 20% compared to intermediary contractors, with 100% genuine Saint-Gobain glass.",
-      service: "Spider Glass Facades & ACP"
-    }
-  ];
+  const testimonials = highlights.testimonials.slice(0, 3);
 
-  const targetAudiences = [
-    {
-      icon: Briefcase,
-      title: "IT Companies & Corporates",
-      desc: "Acoustic meeting suites, 38dB soundproof cabins, and minimalist black slim partitions across Hitec City & Gachibowli."
-    },
-    {
-      icon: Compass,
-      title: "Architects & Interior Designers",
-      desc: "Bespoke fluted glass, telescopic sliding systems, curved toughened glass, and precision CAD/DWG shop drawing support."
-    },
-    {
-      icon: Building2,
-      title: "Commercial Property Developers",
-      desc: "Turnkey structural curtain walls, spider glass elevations, and ACP cladding delivered on tight institutional schedules."
-    },
-    {
-      icon: Store,
-      title: "Retail & Commercial Showrooms",
-      desc: "High-transparency frameless 12mm storefronts, heavy-duty Dorma patch doors, and high-security locks (as built for Jio & Peter England)."
-    },
-    {
-      icon: Home,
-      title: "Luxury Villa & Penthouse Owners",
-      desc: "Frameless 10mm shower cubicles, SS 316 glass balustrades, Smart LED mirrors, and lacquered glass modular kitchen splashbacks."
-    }
-  ];
+  const audienceIcons = [Briefcase, Compass, Building2, Store, Home];
+  const targetAudiences = items.audiences.map(({ title, desc }, i) => ({ title, desc, icon: audienceIcons[i % audienceIcons.length] }));
 
-  const trustedClients = [
-    { name: "Reliance Jio Stores", sub: "Retail Glass Storefronts", badge: "Jio", href: "/projects/jio-stores-retail-facade", badgeClass: "bg-blue-600", hoverClass: "group-hover:text-blue-700" },
-    { name: "Peter England", sub: "Aditya Birla Fashion Showroom", badge: "PE", href: "/projects/peter-england-retail-front", badgeClass: "bg-red-700", hoverClass: "group-hover:text-red-700" },
-    { name: "Being Human", sub: "Mall Retail Elevators & Doors", badge: "BH", href: "/projects/being-human-clothing-store", badgeClass: "bg-black", hoverClass: "group-hover:text-slate-800" },
-    { name: "Hindware Experience", sub: "Spider Glazing & ACP Cladding", badge: "HW", href: "/projects/hindware-experience-centre", badgeClass: "bg-amber-600", hoverClass: "group-hover:text-amber-700" },
-    { name: "Hitec City & Gachibowli", sub: "Corporate Executive Cabins", badge: "IT", href: null, badgeClass: "bg-slate-800", hoverClass: "" },
-  ];
-
-  const renderClient = (client: (typeof trustedClients)[number]) => {
+  const renderClient = (client: (typeof highlights.clients)[number]) => {
+    const color = CLIENT_COLORS[client.color] ?? CLIENT_COLORS.grey;
     const content = (
       <>
-        <div className={`w-9 h-9 rounded-full ${client.badgeClass} text-white font-bold flex items-center justify-center text-xs shadow shrink-0`}>
+        <div className={`w-9 h-9 rounded-full ${color.badge} text-white font-bold flex items-center justify-center text-xs shadow shrink-0`}>
           {client.badge}
         </div>
         <div className="text-left whitespace-nowrap">
-          <div className={`font-extrabold text-[#0B1B2B] text-sm ${client.hoverClass}`}>{client.name}</div>
+          <div className={`font-extrabold text-[#0B1B2B] text-sm ${client.project ? color.hover : ""}`}>{client.name}</div>
           <div className="text-[10px] text-slate-500">{client.sub}</div>
         </div>
       </>
     );
-    return client.href ? (
-      <Link href={client.href} className="flex items-center gap-2 hover:opacity-100 transition group">
+    // Link only while that project is published; otherwise it would 404.
+    return client.project && ALL_PROJECTS.some((p) => p.slug === client.project) ? (
+      <Link href={`/projects/${client.project}`} className="flex items-center gap-2 hover:opacity-100 transition group">
         {content}
       </Link>
     ) : (
@@ -182,14 +115,15 @@ export default function HomePage() {
         {/* Architectural Visual Backdrop with Video */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <video
+            key={t.heroVideo}
             autoPlay
             loop
             muted
             playsInline
-            poster="/images/hero_glazing_profiles.jpg"
+            poster={t.heroPoster}
             className="w-full h-full object-cover object-center opacity-90"
           >
-            <source src="/videos/luxury_office_curved_glass_showcase.mp4" type="video/mp4" />
+            <source src={t.heroVideo} />
           </video>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1B2B]/90 via-[#0B1B2B]/60 to-[#0B1B2B]/15 z-0"></div>
@@ -199,17 +133,17 @@ export default function HomePage() {
             {/* Heritage Trust Badge */}
             <div className="inline-flex items-center gap-2 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 backdrop-blur-md shadow-lg">
               <Award className="w-3.5 h-3.5" />
-              <span>19+ Years of Industry Experience • Founded in 2007</span>
+              <span>{t.heroBadge}</span>
             </div>
 
             {/* EXACT Headline Required by User (Requirement #7) */}
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-[1.2] mb-4">
-              WORLD ART GLASS – PREMIUM ARCHITECTURAL GLASS SOLUTIONS IN HYDERABAD.
+              {t.heroTitle}
             </h1>
 
             {/* Sub-headline & Value Proposition (Requirement #8) */}
             <p className="text-sm sm:text-base md:text-lg text-slate-200 leading-relaxed max-w-2xl mb-8">
-              Hyderabad’s premier glass contractor and fabricator specializing in 100% genuine Saint-Gobain Toughened Glass, Office Glass Partitions, Black Slim Profile 45mm Cabins, Spider Glazing Facades, Frameless Shower Cubicles, and Luxury Balustrades.
+              {t.heroText}
             </p>
 
             {/* Prominent CTAs (Requirement #31) */}
@@ -223,7 +157,7 @@ export default function HomePage() {
               </button>
 
               <a
-                href="https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20architectural%20glass%20solutions%20in%20Hyderabad.%20Please%20share%20quotation."
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20am%20interested%20in%20architectural%20glass%20solutions%20in%20Hyderabad.%20Please%20share%20quotation.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm sm:text-base px-5 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5"
@@ -233,11 +167,11 @@ export default function HomePage() {
               </a>
 
               <a
-                href="tel:+919985597294"
+                href={site.phoneHref}
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm sm:text-base px-5 py-3.5 rounded-xl transition"
               >
                 <Phone className="w-4 h-4 text-[#D4AF37]" />
-                <span>Call Now: +91 99855 97294</span>
+                <span>Call Now: {site.phone}</span>
               </a>
             </div>
 
@@ -245,19 +179,19 @@ export default function HomePage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/15 text-xs text-slate-300">
               <div className="flex items-center gap-2">
                 <Ruler className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>Free Laser Site Measurement</span>
+                <span>{t.heroPoint1}</span>
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>100% Genuine Saint-Gobain</span>
+                <span>{t.heroPoint2}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>Direct Factory Wholesale Rate</span>
+                <span>{t.heroPoint3}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <span>GST Tax Invoiced Billing</span>
+                <span>{t.heroPoint4}</span>
               </div>
             </div>
 
@@ -266,23 +200,23 @@ export default function HomePage() {
       </section>
 
       {/* 2. CLIENT PORTFOLIO BANNER (Requirement #20: Jio Stores, Peter England, Being Human, Hindware) */}
-      <section className="bg-white border-b border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+      <section hidden={highlights.clients.length === 0} className="bg-white border-b border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-6">
             <span className="text-[11px] font-bold text-[#C5A059] uppercase tracking-wider">
-              Trusted for Flagship Architectural Executions Across Hyderabad &amp; Telangana
+              {t.clientsHeading}
             </span>
           </div>
 
           {/* Mobile: auto-scrolling horizontal line (swipeable) */}
           <div className="md:hidden -mx-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <AutoScrollRow items={trustedClients.map((client) => renderClient(client))} />
+            <AutoScrollRow items={highlights.clients.map((client) => renderClient(client))} />
           </div>
 
           {/* Tablet / Desktop: static centered row */}
           <div className="hidden md:flex flex-wrap items-center justify-center gap-10 lg:gap-14 opacity-90">
-            {trustedClients.map((client) => (
-              <React.Fragment key={client.name}>{renderClient(client)}</React.Fragment>
+            {highlights.clients.map((client, i) => (
+              <React.Fragment key={i}>{renderClient(client)}</React.Fragment>
             ))}
           </div>
         </div>
@@ -295,44 +229,44 @@ export default function HomePage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 text-[#C5A059] text-xs font-bold uppercase tracking-wider bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
               <Award className="w-3.5 h-3.5" />
-              19+ Years of Glass Engineering Mastery
+              {t.introBadge}
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B2B] tracking-tight leading-snug">
-              Specialized Architectural Glass Fabricators in Hyderabad Since 2007
+              {t.introTitle}
             </h2>
 
             <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-              Started in 2007, <strong>World Art Glass</strong> is an established international-standard glass fabrication and contracting company headquartered in Goshamahal, Hyderabad. Over 19+ years, we have mastered the art and engineering of structural glass, acoustic office partitions, black slim profiles, spider facades, and luxury residential installations.
+              {bold(t.introText1)}
             </p>
 
             <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-              We eliminate the multiple tiers of intermediary glass dealers and sub-contractors. By operating our own CNC glass edge-polishing facility and digital laser measurement crews, we provide direct wholesale factory pricing, uncompromising Saint-Gobain material authenticity, and rapid turnaround on demanding corporate fitout schedules.
+              {t.introText2}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                 <span className="text-xs sm:text-sm text-slate-800 font-semibold">
-                  100% Genuine Saint-Gobain Glass with permanent laser logos
+                  {t.introPoint1}
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                 <span className="text-xs sm:text-sm text-slate-800 font-semibold">
-                  Free Laser Site Measurement anywhere in Hyderabad
+                  {t.introPoint2}
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                 <span className="text-xs sm:text-sm text-slate-800 font-semibold">
-                  Dorma &amp; Ozone Heavy-Duty Hardware with 500k-cycle tests
+                  {t.introPoint3}
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#C5A059] shrink-0 mt-1" />
                 <span className="text-xs sm:text-sm text-slate-800 font-semibold">
-                  Full GST Billing (GSTIN: 36GPSPS7449Q1ZB) with ITC credit
+                  {t.introPoint4}
                 </span>
               </div>
             </div>
@@ -357,7 +291,7 @@ export default function HomePage() {
           <div className="lg:col-span-6 space-y-4">
             <div className="relative h-72 sm:h-96 rounded-2xl overflow-hidden shadow-2xl bg-slate-900 border border-slate-200">
               <Image
-                src="/images/black_slim_partitions_hd.jpg"
+                src={t.introImage}
                 alt="World Art Glass Master Craftsmanship"
                 fill
                 className="object-cover object-center"
@@ -366,10 +300,10 @@ export default function HomePage() {
               <div className="absolute bottom-4 left-4 right-4 bg-[#0B1B2B]/95 p-4 rounded-xl border border-[#D4AF37]/40 text-white backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-sm text-white">In-House CNC Edge Polishing</h4>
-                    <p className="text-[11px] text-slate-300">Millimeter-precision waterjet cutouts for Dorma/Ozone fittings</p>
+                    <h4 className="font-bold text-sm text-white">{t.introCardTitle}</h4>
+                    <p className="text-[11px] text-slate-300">{t.introCardText}</p>
                   </div>
-                  <span className="text-xs font-bold text-[#D4AF37] bg-[#D4AF37]/20 px-2.5 py-1 rounded">Goshamahal Works</span>
+                  <span className="text-xs font-bold text-[#D4AF37] bg-[#D4AF37]/20 px-2.5 py-1 rounded">{t.introCardTag}</span>
                 </div>
               </div>
             </div>
@@ -385,13 +319,13 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-                Specialized Architectural Portfolio
+                {t.servicesEyebrow}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B2B] mt-1">
-                Explore Our Key Products &amp; Services
+                {t.servicesTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-xl">
-                Dedicated engineering for commercial corporate offices, retail stores, and luxury villas. Select a category below:
+                {t.servicesText}
               </p>
             </div>
 
@@ -482,7 +416,7 @@ export default function HomePage() {
                     </Link>
 
                     <a
-                      href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20would%20like%20a%20quotation%20for%20${encodeURIComponent(service.title)}.`}
+                      href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20would%20like%20a%20quotation%20for%20${encodeURIComponent(service.title)}.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition"
@@ -501,7 +435,7 @@ export default function HomePage() {
               href="/services"
               className="inline-flex items-center gap-2 bg-[#0B1B2B] hover:bg-[#17364b] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition shadow-lg"
             >
-              <span>View All 15 Dedicated Service Pages</span>
+              <span>View All {ALL_SERVICES.length} Dedicated Service Pages</span>
               <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
             </Link>
           </div>
@@ -516,33 +450,33 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Dedicated Saint-Gobain Brand Excellence
+              {t.sgEyebrow}
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              100% Genuine Saint-Gobain Architectural Glass in Hyderabad
+              {t.sgTitle}
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              We exclusively fabricate and install genuine Saint-Gobain glass products. Conforming strictly to IS 2553 (Part 1 &amp; 2) and EN 12150-1 safety codes, our glass features the indelible permanent laser-engraved logo and quality batch tracking codes on every panel.
+              {t.sgText}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-200">
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
-                <h4 className="font-bold text-[#D4AF37] text-sm">Planilaque Evolution</h4>
-                <p className="text-slate-300">26+ baked high-gloss lacquered shades for luxury kitchens and wardrobes.</p>
+                <h4 className="font-bold text-[#D4AF37] text-sm">{t.sgCard1Title}</h4>
+                <p className="text-slate-300">{t.sgCard1Text}</p>
               </div>
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
-                <h4 className="font-bold text-[#D4AF37] text-sm">ExtraClear Diamant</h4>
-                <p className="text-slate-300">Over 91% light transmission with zero green edge distortion for luxury retail.</p>
+                <h4 className="font-bold text-[#D4AF37] text-sm">{t.sgCard2Title}</h4>
+                <p className="text-slate-300">{t.sgCard2Text}</p>
               </div>
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
-                <h4 className="font-bold text-[#D4AF37] text-sm">Antelio &amp; Cool-Lite</h4>
-                <p className="text-slate-300">Solar control glass filtering 70%+ infrared heat to cut commercial HVAC bills.</p>
+                <h4 className="font-bold text-[#D4AF37] text-sm">{t.sgCard3Title}</h4>
+                <p className="text-slate-300">{t.sgCard3Text}</p>
               </div>
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 space-y-1">
-                <h4 className="font-bold text-[#D4AF37] text-sm">Mirox 4Green Mirrors</h4>
-                <p className="text-slate-300">Copper-free ecological mirrors that resist moisture and black edge decay.</p>
+                <h4 className="font-bold text-[#D4AF37] text-sm">{t.sgCard4Title}</h4>
+                <p className="text-slate-300">{t.sgCard4Text}</p>
               </div>
             </div>
 
@@ -560,14 +494,14 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <div className="bg-white/5 rounded-2xl p-6 border border-white/15 backdrop-blur-md space-y-4">
               <h4 className="text-lg font-bold text-white flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#D4AF37]" /> Authenticity Verification
+                <Award className="w-5 h-5 text-[#D4AF37]" /> {t.sgCheckTitle}
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Before accepting glass from any vendor in Hyderabad, inspect the corner for the permanent laser-engraved Saint-Gobain hallmark. World Art Glass guarantees authenticity with official tax invoices.
+                {t.sgCheckText}
               </p>
               <div className="relative h-48 rounded-xl overflow-hidden bg-slate-900 border border-white/10">
                 <Image
-                  src="/images/cat_toughened_glass.jpg"
+                  src={t.sgImage}
                   alt="Saint-Gobain Glass Verification"
                   fill
                   className="object-cover object-center"
@@ -586,13 +520,13 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-                Verified Case Studies
+                {t.projectsEyebrow}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B1B2B] mt-1">
-                Completed Architectural Projects in Hyderabad
+                {t.projectsTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                Executed on schedule with 100% genuine Saint-Gobain glass &amp; official GST billing.
+                {t.projectsText}
               </p>
             </div>
 
@@ -653,7 +587,7 @@ export default function HomePage() {
                     </Link>
 
                     <a
-                      href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20for%20${encodeURIComponent(proj.client)}%20and%20would%20like%20a%20similar%20quotation.`}
+                      href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20for%20${encodeURIComponent(proj.client)}%20and%20would%20like%20a%20similar%20quotation.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition"
@@ -671,18 +605,18 @@ export default function HomePage() {
       </section>
 
       {/* 7. REAL SITE VIDEO WALKTHROUGHS (10 Site Videos) */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white">
+      <section hidden={highlights.videos.length === 0} className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-[#D4AF37]">
-                Real On-Site Videos
+                {t.videosEyebrow}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-                Watch Our In-House Precision in Action
+                {t.videosTitle}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl">
-                Real Hyderabad job sites: from digital laser measurements and luxury curved office corridors to spider glazing facades and seamless handovers.
+                {t.videosText}
               </p>
             </div>
 
@@ -690,73 +624,40 @@ export default function HomePage() {
               href="/gallery"
               className="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#E5C158] text-slate-950 font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition"
             >
-              <span>Watch All 10 Real Videos</span>
+              <span>Watch All Site Videos</span>
               <Play className="w-3.5 h-3.5 fill-current" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
-              <div className="relative aspect-video bg-black">
-                <video
-                  src="/videos/luxury_office_curved_glass_showcase.mp4"
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+            {highlights.videos.map((video, i) => (
+              <div key={`${i}-${video.url}`} className="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+                <div className="relative aspect-video bg-black">
+                  <video src={video.url} controls playsInline preload="metadata" className="w-full h-full object-cover" />
+                </div>
+                <div className="p-4">
+                  <h4 className="font-bold text-sm text-white">{video.title}</h4>
+                  <p className="text-xs text-slate-400 mt-1">{video.caption}</p>
+                </div>
               </div>
-              <div className="p-4">
-                <h4 className="font-bold text-sm text-white">Curved Rose-Gold Slim Profile Cabins</h4>
-                <p className="text-xs text-slate-400 mt-1">Hitec City, Hyderabad • 12mm Toughened Glass</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
-              <div className="relative aspect-video bg-black">
-                <video
-                  src="/videos/gallery_black_slim_double_doors_demo.mp4"
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-4">
-                <h4 className="font-bold text-sm text-white">Black Slim 45mm Double Doors Demo</h4>
-                <p className="text-xs text-slate-400 mt-1">Financial District, Gachibowli • Dorma Closer</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
-              <div className="relative aspect-video bg-black">
-                <video
-                  src="/videos/gallery_spider_glazing_site.mp4"
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="p-4">
-                <h4 className="font-bold text-sm text-white">Hindware Showroom Spider Glazing</h4>
-                <p className="text-xs text-slate-400 mt-1">Hyderabad • SS 316 Spider Fittings &amp; ACP</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 8. ARCHITECTURAL GLASS COST ESTIMATOR (Interactive Tool) */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200" id="calculator">
+      <section hidden={highlights.rates.length === 0} className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200" id="calculator">
         <div className="max-w-4xl mx-auto space-y-8">
           
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059] flex items-center justify-center gap-1.5">
-              <Calculator className="w-4 h-4" /> Instant Glass Cost Estimator
+              <Calculator className="w-4 h-4" /> {t.estimatorEyebrow}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B] mt-1">
-              Estimate Your Glass Project in Hyderabad
+              {t.estimatorTitle}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Get an instant indicative budget calculation based on your room dimensions. Contact our estimators for final laser measurements.
+              {t.estimatorText}
             </p>
           </div>
 
@@ -766,14 +667,14 @@ export default function HomePage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1">Select Service</label>
                 <select
                   value={calcService}
-                  onChange={(e) => setCalcService(e.target.value)}
+                  onChange={(e) => setCalcService(Number(e.target.value))}
                   className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-800 outline-none"
                 >
-                  <option value="office-partition">Office Glass Partitions</option>
-                  <option value="black-slim-partition">Black Slim Profile 45mm</option>
-                  <option value="shower-cubicle">10mm Shower Cubicle</option>
-                  <option value="glass-railing">Glass Balustrades &amp; Railings</option>
-                  <option value="toughened-supply">Toughened Glass Supply Only</option>
+                  {highlights.rates.map((rate, i) => (
+                    <option key={i} value={i}>
+                      {rate.name}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -846,7 +747,7 @@ export default function HomePage() {
               </div>
 
               <a
-                href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20used%20your%20cost%20estimator%20for%20${encodeURIComponent(calcService)}%20(${estimate.area}%20Sq.Ft%2C%20${encodeURIComponent(calcGlassType)}).%20Please%20verify%20and%20provide%20official%20quotation.`}
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20used%20your%20cost%20estimator%20for%20${encodeURIComponent(calcRate?.name ?? "")}%20(${estimate.area}%20Sq.Ft%2C%20${encodeURIComponent(calcGlassType)}).%20Please%20verify%20and%20provide%20official%20quotation.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-5 py-3 rounded-xl shadow-lg transition"
@@ -865,10 +766,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-              Target Solutions
+              {t.audienceEyebrow}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B] mt-1">
-              Who We Serve Across Hyderabad
+              {t.audienceTitle}
             </h2>
           </div>
 
@@ -893,17 +794,17 @@ export default function HomePage() {
       </section>
 
       {/* 10. TESTIMONIALS & REVIEWS (Requirement #30) */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
+      <section hidden={testimonials.length === 0} className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-              Verified Client Trust
+              {t.reviewsEyebrow}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B] mt-1">
-              What Hyderabad Architects &amp; Executives Say
+              {t.reviewsTitle}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Over 188+ verified reviews with 4.9 average stars on Google.
+              {t.reviewsText}
             </p>
           </div>
 
@@ -941,8 +842,8 @@ export default function HomePage() {
       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100" id="enquiry">
         <div className="max-w-4xl mx-auto">
           <EnquiryForm
-            title="Book Free Site Survey & Get Quotation"
-            subtitle="Upload your project drawings, architectural PDF, or site photos (up to 25MB). Free laser survey across Hyderabad."
+            title={t.formTitle}
+            subtitle={t.formSubtitle}
             sourcePage="Homepage Master Form"
           />
         </div>
@@ -954,14 +855,14 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-                Visit Our Workshop &amp; Flagship Showroom
+                {t.mapEyebrow}
               </span>
               <h3 className="text-2xl font-extrabold text-[#0B1B2B]">
-                World Art Glass Location in Goshamahal, Hyderabad
+                {t.mapTitle}
               </h3>
             </div>
             <a
-              href="https://maps.google.com/?cid=8385085351898518265"
+              href={site.mapLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1B2B] hover:text-[#C5A059] transition"
@@ -973,7 +874,7 @@ export default function HomePage() {
 
           <div className="relative w-full h-[400px] rounded-2xl overflow-hidden border border-slate-300 shadow-lg bg-slate-100">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.4770659639537!2d78.46399127592476!3d17.38883658349704!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb977a08053781%3A0x745dde9284eb12f9!2sWorld%20Art%20Glass!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src={site.mapEmbed}
               width="100%"
               height="100%"
               style={{ border: 0 }}

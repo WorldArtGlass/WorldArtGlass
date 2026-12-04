@@ -7,7 +7,8 @@ import Navbar, { WhatsAppIcon } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import EnquiryForm from "@/components/EnquiryForm";
-import { ALL_PROJECTS, getProjectBySlug } from "@/data/projectsData";
+import { getHighlights, getProjects, getSettings } from "@/lib/content";
+import { siteInfo } from "@/lib/site";
 import {
   Sparkles,
   MapPin,
@@ -28,14 +29,14 @@ interface ProjectPageProps {
 }
 
 export async function generateStaticParams() {
-  return ALL_PROJECTS.map((project) => ({
+  return (await getProjects()).map((project) => ({
     slug: project.slug,
   }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = (await getProjects()).find((item) => item.slug === slug);
 
   if (!project) {
     return {
@@ -66,8 +67,11 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+  const site = siteInfo(await getSettings());
+  const { years } = await getHighlights();
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const ALL_PROJECTS = await getProjects();
+  const project = ALL_PROJECTS.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
@@ -81,7 +85,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     name: project.title,
     headline: project.tagline,
     description: project.metaDescription,
-    image: `https://www.worldartglass.net${project.heroImage}`,
+    image: new URL(project.heroImage, "https://www.worldartglass.net").href,
     creator: {
       "@type": "HomeAndConstructionBusiness",
       name: "World Art Glass Hyderabad",
@@ -97,7 +101,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Navbar />
 
@@ -332,8 +336,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           </div>
 
-          {/* Right Column (4 cols): Sticky Request Form & Quick Action */}
-          <div className="lg:col-span-4 sticky top-24 space-y-6">
+          {/* Right Column (4 cols): Request Form & Quick Action */}
+          <div className="lg:col-span-4 space-y-6">
             <EnquiryForm
               defaultService="Office Glass Partitions"
               sourcePage={`${project.title} Case Study`}
@@ -344,12 +348,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {/* Fast Action Card */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3 text-center">
               <Award className="w-8 h-8 text-[#D4AF37] mx-auto" />
-              <h4 className="font-bold text-sm text-[#0B1B2B]">19+ Years of Trusted Commercial Delivery</h4>
+              <h4 className="font-bold text-sm text-[#0B1B2B]">{years} Years of Trusted Commercial Delivery</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 We handle commercial projects of all scales with full GST tax invoicing and dedicated site project managers.
               </p>
               <a
-                href="https://wa.me/919985597294"
+                href={site.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs py-3 rounded-xl shadow transition"

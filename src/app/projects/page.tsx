@@ -7,7 +7,7 @@ import Navbar, { WhatsAppIcon } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import EnquiryForm from "@/components/EnquiryForm";
-import { ALL_PROJECTS } from "@/data/projectsData";
+import { useContent, usePageText, useSite } from "@/components/ContentProvider";
 import {
   Sparkles,
   MapPin,
@@ -21,6 +21,9 @@ import {
 } from "lucide-react";
 
 export default function ProjectsPortfolioPage() {
+  const site = useSite();
+  const { t } = usePageText("projects");
+  const { projects: ALL_PROJECTS } = useContent();
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const categories = [
@@ -44,7 +47,7 @@ export default function ProjectsPortfolioPage() {
       <section className="relative bg-[#0B1B2B] text-white overflow-hidden pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/hero_skyscrapers.jpg"
+            src={t.heroImage}
             alt="World Art Glass Project Portfolio"
             fill
             className="object-cover object-center opacity-30 mix-blend-luminosity"
@@ -64,15 +67,15 @@ export default function ProjectsPortfolioPage() {
 
             <div className="inline-flex items-center gap-2 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-4 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5" />
-              1,500+ Verified Installations in Hyderabad
+              {t.heroBadge}
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-              Real Architectural Projects Across Hyderabad
+              {t.heroTitle}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
-              Explore verified case studies executed with 100% genuine Saint-Gobain glass for leading retail chains like Jio Stores, Peter England, Being Human, commercial landmarks like Hindware Experience Centre, and premier IT companies in Hitec City.
+              {t.heroText}
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -87,7 +90,7 @@ export default function ProjectsPortfolioPage() {
                 href="/gallery"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm px-5 py-3 rounded-xl transition"
               >
-                <span>Watch Real Site Videos (10)</span>
+                <span>Watch Real Site Videos</span>
               </Link>
             </div>
           </div>
@@ -105,7 +108,7 @@ export default function ProjectsPortfolioPage() {
                 Featured Executions ({filteredProjects.length})
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B]">
-                Completed on Schedule with Official GST Billing
+                {t.listTitle}
               </h2>
             </div>
 
@@ -184,7 +187,7 @@ export default function ProjectsPortfolioPage() {
                     </Link>
 
                     <a
-                      href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20for%20${encodeURIComponent(project.client)}%20and%20would%20like%20a%20similar%20quotation.`}
+                      href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20for%20${encodeURIComponent(project.client)}%20and%20would%20like%20a%20similar%20quotation.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition"
@@ -205,8 +208,8 @@ export default function ProjectsPortfolioPage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-100">
         <div className="max-w-4xl mx-auto">
           <EnquiryForm
-            title="Inquire for Your Commercial or Residential Project"
-            subtitle="Upload your project drawings (PDF/DWG) or book a free site survey anywhere across Hyderabad."
+            title={t.formTitle}
+            subtitle={t.formSubtitle}
             sourcePage="Projects Portfolio Page"
           />
         </div>

@@ -7,7 +7,7 @@ import Navbar, { WhatsAppIcon } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import EnquiryForm from "@/components/EnquiryForm";
-import { ALL_SERVICES } from "@/data/servicesData";
+import { useContent, usePageText, useSite } from "@/components/ContentProvider";
 import {
   Sparkles,
   Layers,
@@ -27,10 +27,13 @@ import {
 } from "lucide-react";
 
 export default function ServicesCatalogPage() {
+  const site = useSite();
+  const { t, items } = usePageText("services");
+  const { services: ALL_SERVICES } = useContent();
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const categories = [
-    { id: "all", label: "All 15 Services" },
+    { id: "all", label: `All ${ALL_SERVICES.length} Services` },
     { id: "commercial", label: "Commercial Partitions" },
     { id: "doors-facades", label: "Doors & Facades" },
     { id: "residential-decorative", label: "Residential & Decorative" }
@@ -49,7 +52,7 @@ export default function ServicesCatalogPage() {
       <section className="relative bg-[#0B1B2B] text-white overflow-hidden pt-28 sm:pt-36 pb-16 md:pb-24 px-4 sm:px-6 lg:px-8">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/hero_glazing_profiles.jpg"
+            src={t.heroImage}
             alt="World Art Glass Services Catalog"
             fill
             className="object-cover object-center opacity-30 mix-blend-luminosity"
@@ -69,15 +72,15 @@ export default function ServicesCatalogPage() {
 
             <div className="inline-flex items-center gap-2 bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-4 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5" />
-              15 Specialized Architectural Services
+              {t.heroBadge}
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-              Architectural Glass Solutions in Hyderabad
+              {t.heroTitle}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
-              From acoustic IT office partitions and black slim profile grids to grand spider glass facades and bespoke Saint-Gobain lacquered glass. Engineered with 100% genuine Saint-Gobain glass and Dorma/Ozone hardware.
+              {t.heroText}
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -85,11 +88,11 @@ export default function ServicesCatalogPage() {
                 href="#services-grid"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C5A059] text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5"
               >
-                <span>Browse All 15 Services</span>
+                <span>Browse All {ALL_SERVICES.length} Services</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20want%20to%20discuss%20an%20architectural%20glass%20project%20in%20Hyderabad."
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20want%20to%20discuss%20an%20architectural%20glass%20project%20in%20Hyderabad.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-lg transition"
@@ -110,10 +113,10 @@ export default function ServicesCatalogPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
             <div>
               <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-                Specialized Catalog
+                {t.catalogEyebrow}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B]">
-                Explore Our 15 Core Glass Solutions
+                {t.catalogTitle}
               </h2>
             </div>
 
@@ -195,7 +198,7 @@ export default function ServicesCatalogPage() {
                     </Link>
 
                     <a
-                      href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20would%20like%20a%20quotation%20for%20${encodeURIComponent(service.title)}.`}
+                      href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20would%20like%20a%20quotation%20for%20${encodeURIComponent(service.title)}.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition"
@@ -217,13 +220,13 @@ export default function ServicesCatalogPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase tracking-wider font-bold text-[#C5A059]">
-              Technical Selection Guide
+              {t.guideEyebrow}
             </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1B2B] mt-1">
-              Selecting the Right Glass Thickness &amp; Type
+              {t.guideTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Our engineering team helps architects and contractors select optimal glass specifications based on structural span, height, and acoustic targets.
+              {t.guideText}
             </p>
           </div>
 
@@ -231,49 +234,23 @@ export default function ServicesCatalogPage() {
             <table className="w-full text-left text-sm border-collapse bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <thead className="bg-[#0B1B2B] text-white text-xs uppercase tracking-wider">
                 <tr>
-                  <th className="py-4 px-4 font-bold">Glass Format</th>
-                  <th className="py-4 px-4 font-bold">Recommended Thickness</th>
-                  <th className="py-4 px-4 font-bold">Acoustic Reduction</th>
-                  <th className="py-4 px-4 font-bold">Primary Architectural Application</th>
-                  <th className="py-4 px-4 font-bold">Compliance Standard</th>
+                  <th className="py-4 px-4 font-bold">{t.column1}</th>
+                  <th className="py-4 px-4 font-bold">{t.column2}</th>
+                  <th className="py-4 px-4 font-bold">{t.column3}</th>
+                  <th className="py-4 px-4 font-bold">{t.column4}</th>
+                  <th className="py-4 px-4 font-bold">{t.column5}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">Standard Toughened Glass</td>
-                  <td className="py-3.5 px-4 text-slate-700">8mm / 10mm</td>
-                  <td className="py-3.5 px-4 text-slate-700">30dB - 34dB</td>
-                  <td className="py-3.5 px-4 text-slate-700">Standard office partitions, shower enclosures, cabinet doors</td>
-                  <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">IS 2553 (Part 1)</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition bg-slate-50/50">
-                  <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">Heavy Toughened Glass</td>
-                  <td className="py-3.5 px-4 text-slate-700">12mm Saint-Gobain</td>
-                  <td className="py-3.5 px-4 text-slate-700">34dB - 38dB</td>
-                  <td className="py-3.5 px-4 text-slate-700">Full-height IT cabins (10-12ft), frameless main doors, glass railings</td>
-                  <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">EN 12150-1</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">Acoustic Laminated Glass</td>
-                  <td className="py-3.5 px-4 text-slate-700">11.52mm / 13.52mm PVB</td>
-                  <td className="py-3.5 px-4 text-slate-700">38dB - 42dB</td>
-                  <td className="py-3.5 px-4 text-slate-700">Confidential boardrooms, audio suites, high-rise villa balcony railings</td>
-                  <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">IS 2553 (Part 2)</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition bg-slate-50/50">
-                  <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">Double Glazed Units (DGU)</td>
-                  <td className="py-3.5 px-4 text-slate-700">24mm (6mm + 12A + 6mm)</td>
-                  <td className="py-3.5 px-4 text-slate-700">40dB - 45dB</td>
-                  <td className="py-3.5 px-4 text-slate-700">Commercial structural glazing, exterior facades, energy-saving curtain walls</td>
-                  <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">IGCC Certified</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">Point-Fixed Spider Glass</td>
-                  <td className="py-3.5 px-4 text-slate-700">12mm / 15mm / 19mm</td>
-                  <td className="py-3.5 px-4 text-slate-700">Structural Grade</td>
-                  <td className="py-3.5 px-4 text-slate-700">Grand commercial atriums, automobile showroom elevations, airport entries</td>
-                  <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">NBC Wind Load Verified</td>
-                </tr>
+                {items.comparison.map((row, i) => (
+                  <tr key={i} className={`hover:bg-slate-50 transition ${i % 2 ? "bg-slate-50/50" : ""}`}>
+                    <td className="py-3.5 px-4 font-bold text-[#0B1B2B]">{row.format}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.thickness}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.acoustic}</td>
+                    <td className="py-3.5 px-4 text-slate-700">{row.use}</td>
+                    <td className="py-3.5 px-4 text-slate-700 font-semibold text-emerald-700">{row.standard}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -284,8 +261,8 @@ export default function ServicesCatalogPage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-slate-100">
         <div className="max-w-4xl mx-auto">
           <EnquiryForm
-            title="Request a Free Quotation & Site Measurement"
-            subtitle="Upload your architectural drawings (PDF/DWG) or book a free digital laser survey anywhere in Hyderabad."
+            title={t.formTitle}
+            subtitle={t.formSubtitle}
             sourcePage="Services Catalog Master Page"
           />
         </div>

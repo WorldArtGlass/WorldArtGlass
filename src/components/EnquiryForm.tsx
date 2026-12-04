@@ -3,6 +3,8 @@
 import React, { useState, useRef } from "react";
 import { UploadCloud, CheckCircle2, Phone, FileText, X, AlertCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Navbar";
+import { submitEnquiry } from "@/app/enquiry-actions";
+import { useContent, useSite } from "@/components/ContentProvider";
 
 interface EnquiryFormProps {
   defaultService?: string;
@@ -12,24 +14,8 @@ interface EnquiryFormProps {
   subtitle?: string;
 }
 
-const SERVICE_OPTIONS = [
-  "Toughened Glass",
-  "Office Glass Partitions",
-  "Black Slim Profile Aluminium Glass Partitions",
-  "Telescopic Glass Partitions",
-  "Frameless Glass Doors",
-  "Structural Glazing",
-  "Spider Glass Fittings",
-  "Saint-Gobain Lacquered Glass",
-  "Decorative & Fluted Glass",
-  "Digital Printing on Glass",
-  "Shower Cubicles",
-  "Glass Railings & Balustrades",
-  "Aluminium Glass Partitions",
-  "Glass Facades",
-  "LED Mirrors & Designer Mirrors",
-  "Multiple / Turnkey Commercial Fitout"
-];
+// Offered after the services from the dashboard.
+const OTHER_SERVICE = "Multiple / Turnkey Commercial Fitout";
 
 const HYDERABAD_AREAS = [
   "Hitec City",
@@ -55,10 +41,15 @@ export default function EnquiryForm({
   title = "Get a Free Project Quotation & Site Measurement",
   subtitle = "Direct factory pricing with 100% genuine Saint-Gobain glass and laser survey across Hyderabad."
 }: EnquiryFormProps) {
+  const site = useSite();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState(defaultService);
+  const { services, highlights } = useContent();
+  const serviceOptions = [...new Set([...services.map((s) => s.title), OTHER_SERVICE])];
+  const [picked, setService] = useState(defaultService);
+  // A renamed or removed service must not stay selected behind the dropdown.
+  const service = serviceOptions.includes(picked) ? picked : serviceOptions[0];
   const [location, setLocation] = useState("Hitec City");
   const [approxArea, setApproxArea] = useState("");
   const [notes, setNotes] = useState("");
@@ -66,6 +57,7 @@ export default function EnquiryForm({
   const [fileError, setFileError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [trap, setTrap] = useState("");
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -102,12 +94,32 @@ export default function EnquiryForm({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !phone) {
+    if (!fullName.trim() || !phone.trim()) {
       alert("Please enter your name and phone number.");
+      return;
+    }
+    // Same rule as the server, which would otherwise drop the lead without a word.
+    const digits = phone.replace(/\D/g, "").length;
+    if (digits < 7 || digits > 15) {
+      alert("Please enter a valid phone number.");
       return;
     }
 
     setIsSubmitting(true);
+
+    // Save the lead for the dashboard. Not awaited: WhatsApp must open even if this fails.
+    submitEnquiry({
+      name: fullName,
+      phone,
+      email,
+      service,
+      location,
+      area: approxArea,
+      notes,
+      fileName: selectedFile?.name ?? "",
+      sourcePage,
+      trap,
+    }).catch(() => {});
 
     const waText =
       `*NEW ARCHITECTURAL ENQUIRY - WORLD ART GLASS*%0A` +
@@ -128,7 +140,7 @@ export default function EnquiryForm({
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-      window.open(`https://wa.me/919985597294?text=${waText}`, "_blank");
+      window.open(`${site.whatsappUrl}?text=${waText}`, "_blank");
     }, 400);
   };
 
@@ -156,18 +168,18 @@ export default function EnquiryForm({
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href="https://wa.me/919985597294"
+            href={site.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5"
           >
-            <WhatsAppIcon className="w-4 h-4" /> Message on WhatsApp (+91 99855 97294)
+            <WhatsAppIcon className="w-4 h-4" /> Message on WhatsApp ({site.whatsapp})
           </a>
           <a
-            href="tel:+919985597294"
+            href={site.phoneHref}
             className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm px-6 py-3 rounded-xl transition"
           >
-            <Phone className="w-4 h-4 text-[#D4AF37]" /> Call Direct (+91 99855 97294)
+            <Phone className="w-4 h-4 text-[#D4AF37]" /> Call Direct ({site.phone})
           </a>
         </div>
 
@@ -187,20 +199,20 @@ export default function EnquiryForm({
   }
 
   return (
-    <div className={`bg-gradient-to-br from-[#0B1B2B] via-[#0F2744] to-[#17364b] text-white p-6 sm:p-8 rounded-2xl border border-[#D4AF37]/35 shadow-2xl relative overflow-hidden ${className}`}>
+    <div className={`bg-gradient-to-br from-[#0B1B2B] via-[#0F2744] to-[#17364b] text-white p-6 sm:p-8 rounded-2xl border border-[#D4AF37]/35 shadow-2xl relative overflow-hidden @container ${className}`}>
       {/* Decorative Gold Accent Corner */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#D4AF37]/20 via-[#D4AF37]/5 to-transparent pointer-events-none rounded-bl-full"></div>
 
       <div className="relative z-10 mb-6">
         <div className="inline-flex items-center gap-2 text-[#D4AF37] text-xs font-bold uppercase tracking-wider bg-[#D4AF37]/10 px-3 py-1 rounded-full border border-[#D4AF37]/30 mb-2.5">
-          <span>Est. 2007 • 19+ Years Mastery</span>
+          <span>Est. 2007 • {highlights.years} Years Mastery</span>
         </div>
         <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">{title}</h3>
         <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">{subtitle}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-200 mb-1">
               Your Name / Company <span className="text-[#D4AF37]">*</span>
@@ -208,6 +220,7 @@ export default function EnquiryForm({
             <input
               type="text"
               required
+              maxLength={120}
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Rajesh Kumar / TechCorp"
@@ -222,6 +235,7 @@ export default function EnquiryForm({
             <input
               type="tel"
               required
+              maxLength={20}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. +91 98765 43210"
@@ -230,11 +244,12 @@ export default function EnquiryForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-200 mb-1">Email Address (Optional)</label>
             <input
               type="email"
+              maxLength={200}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. projects@company.com"
@@ -260,7 +275,7 @@ export default function EnquiryForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 @md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-200 mb-1">
               Required Glass Service <span className="text-[#D4AF37]">*</span>
@@ -270,7 +285,7 @@ export default function EnquiryForm({
               onChange={(e) => setService(e.target.value)}
               className="w-full bg-slate-900 border border-white/20 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition"
             >
-              {SERVICE_OPTIONS.map((opt) => (
+              {serviceOptions.map((opt) => (
                 <option key={opt} value={opt} className="bg-slate-900 text-white">
                   {opt}
                 </option>
@@ -282,6 +297,7 @@ export default function EnquiryForm({
             <label className="block text-xs font-semibold text-slate-200 mb-1">Approx. Glass Area / Dimensions</label>
             <input
               type="text"
+              maxLength={60}
               value={approxArea}
               onChange={(e) => setApproxArea(e.target.value)}
               placeholder="e.g. 450 Sq.Ft or 12ft x 9ft"
@@ -344,41 +360,53 @@ export default function EnquiryForm({
           <label className="block text-xs font-semibold text-slate-200 mb-1">Specific Requirements or Site Notes</label>
           <textarea
             rows={2}
+            maxLength={2000}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Need acoustic soundproofing, matte black profiles, and handover within 10 days."
             className="w-full bg-white/10 border border-white/20 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-400 outline-none transition resize-none"
           ></textarea>
+          {/* Hidden from people; only bots fill it in. */}
+          <input
+            type="text"
+            name="wag_ref"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px opacity-0"
+          />
         </div>
 
         {/* Action Buttons Row (Requirement #31 & #34) */}
-        <div className="pt-2 flex flex-col sm:flex-row gap-3">
+        <div className="pt-2 flex flex-col @md:flex-row gap-3">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C5A059] hover:from-[#E5C158] hover:to-[#D4AF37] text-slate-950 font-extrabold text-sm py-3.5 px-6 rounded-xl shadow-xl shadow-[#D4AF37]/20 transition transform hover:-translate-y-0.5 disabled:opacity-50"
+            className="@md:flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#C5A059] hover:from-[#E5C158] hover:to-[#D4AF37] text-slate-950 font-extrabold text-sm py-3.5 px-6 rounded-xl shadow-xl shadow-[#D4AF37]/20 transition transform hover:-translate-y-0.5 disabled:opacity-50"
           >
             {isSubmitting ? (
               <span>Preparing Enquiry...</span>
             ) : (
               <>
-                <WhatsAppIcon className="w-4 h-4 text-slate-950" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0 text-slate-950" />
                 <span>Get Instant Quotation on WhatsApp</span>
               </>
             )}
           </button>
 
           <a
-            href="tel:+919985597294"
-            className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition"
+            href={site.phoneHref}
+            className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl whitespace-nowrap transition"
           >
-            <Phone className="w-4 h-4 text-[#D4AF37]" />
-            <span>Call Now: +91 99855 97294</span>
+            <Phone className="w-4 h-4 shrink-0 text-[#D4AF37]" />
+            <span>Call Now: {site.phone}</span>
           </a>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
-          <span>Official GST: 36GPSPS7449Q1ZB</span>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-slate-400 pt-2 border-t border-white/10">
+          <span>Official GST: {site.gstin}</span>
           <span>Free Laser Survey Across Hyderabad</span>
         </div>
       </form>

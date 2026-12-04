@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SEO_KEYWORDS, SERVICE_AREAS } from "@/lib/seo-keywords";
+import { ContentProvider } from "@/components/ContentProvider";
+import type { Highlights } from "@/data/highlights";
+import { getHighlights, getPages, getProjects, getServices, getSettings } from "@/lib/content";
+import { jsonLdHtml, siteInfo, type SiteInfo } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL("https://www.worldartglass.net"),
   title: {
     default: "World Art Glass Hyderabad | Premium Architectural Glass Solutions",
@@ -36,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WORLD ART GLASS – PREMIUM ARCHITECTURAL GLASS SOLUTIONS IN HYDERABAD",
     description:
-      "Established 2007 • 19+ Years Mastery. Leading Glass Company & Contractors in Hyderabad for Saint-Gobain 8mm/10mm/12mm Toughened Glass, Office Glass Partitions, Black Slim Profile & Telescopic Partitions, Shower Cubicles, Glass Railings, Structural Glazing & LED Mirrors.",
+      "Established 2007. Leading Glass Company & Contractors in Hyderabad for Saint-Gobain 8mm/10mm/12mm Toughened Glass, Office Glass Partitions, Black Slim Profile & Telescopic Partitions, Shower Cubicles, Glass Railings, Structural Glazing & LED Mirrors.",
     url: "https://www.worldartglass.net/",
     siteName: "World Art Glass Hyderabad",
     images: [
@@ -59,16 +63,24 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { years } = await getHighlights();
+  const description = metadata.openGraph!.description!.replace("Established 2007.", `Established 2007 • ${years} Years Mastery.`);
+  return { ...metadata, openGraph: { ...metadata.openGraph, description } };
+}
+
+const buildJsonLd = (site: SiteInfo, highlights: Highlights) => ({
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   name: "World Art Glass Hyderabad",
   description:
     "Premier Architectural Glass Company, Dealer, Fabricator & Installation Contractors in Hyderabad since 2007. Specializing in 8mm, 10mm & 12mm Saint-Gobain Toughened Glass, Office Glass Partitions, Black Slim Profile 45mm Partitions, Telescopic Glass Partitions, Frameless Glass Doors, Structural Glazing, Spider Glass Fittings, Lacquered Glass, Fluted Glass, Shower Cubicles, Glass Railings, and Bathroom Smart LED Mirrors.",
   url: "https://www.worldartglass.net/",
-  telephone: "+91-9985597294",
+  telephone: site.phoneNumber,
+  email: site.email,
+  sameAs: site.socials.map((link) => link.href),
   priceRange: "₹₹",
-  openingHours: "Mo-Sa 09:30-20:30",
+  openingHours: site.hoursSeo || undefined,
   geo: {
     "@type": "GeoCoordinates",
     latitude: 17.3888366,
@@ -76,10 +88,10 @@ const jsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "New Aghapura X Road, Habeeb Nagar, Goshamahal / Nampally",
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "500001",
+    streetAddress: site.street,
+    addressLocality: site.city,
+    addressRegion: site.state,
+    postalCode: site.pincode,
     addressCountry: "IN",
   },
   areaServed: SERVICE_AREAS.map((area) => ({
@@ -88,8 +100,8 @@ const jsonLd = {
   })),
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "188",
+    ratingValue: highlights.rating,
+    reviewCount: highlights.reviews,
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -118,13 +130,22 @@ const jsonLd = {
       },
     })),
   },
-};
+});
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [projects, services, settings, highlights, pages] = await Promise.all([
+    getProjects(),
+    getServices(),
+    getSettings(),
+    getHighlights(),
+    getPages(),
+  ]);
+  const jsonLd = buildJsonLd(siteInfo(settings), highlights);
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -145,9 +166,11 @@ export default function RootLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
         />
-        {children}
+        <ContentProvider projects={projects} services={services} settings={settings} highlights={highlights} pages={pages}>
+          {children}
+        </ContentProvider>
       </body>
     </html>
   );

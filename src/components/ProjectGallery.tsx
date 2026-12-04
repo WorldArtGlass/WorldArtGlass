@@ -14,15 +14,19 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import {
-  galleryCategories,
-  galleryProjects,
-  type GalleryProject,
-} from "@/data/galleryData";
+import type { GalleryProject } from "@/data/galleryData";
+import type { Category } from "@/lib/content";
+import { useSite } from "@/components/ContentProvider";
 
 const PROJECTS_PER_PAGE = 9;
 
-export default function ProjectGallery() {
+type Props = { categories: Category[]; projects: GalleryProject[] };
+
+export default function ProjectGallery({
+  categories: galleryCategories,
+  projects: galleryProjects,
+}: Props) {
+  const site = useSite();
   const [activeFilter, setActiveFilterState] = useState("all");
   const [page, setPage] = useState(1);
   const [openProject, setOpenProject] = useState<GalleryProject | null>(null);
@@ -327,7 +331,7 @@ export default function ProjectGallery() {
                 <Camera className="w-3.5 h-3.5" /> Use &larr; &rarr; keys to browse, Esc to close
               </span>
               <a
-                href={`https://wa.me/919985597294?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20%22${encodeURIComponent(openProject.title)}%22%20in%20the%20gallery%20and%20want%20a%20similar%20installation.`}
+                href={`${site.whatsappUrl}?text=Hi%20World%20Art%20Glass%2C%20I%20saw%20your%20project%20%22${encodeURIComponent(openProject.title)}%22%20in%20the%20gallery%20and%20want%20a%20similar%20installation.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-auto inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg transition"
