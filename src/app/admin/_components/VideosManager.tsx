@@ -5,7 +5,7 @@ import { addVideo, deleteVideo, reorder, updateVideo } from "@/app/admin/actions
 import { videoUrl } from "@/lib/media";
 import { Eye, EyeOff, Pencil, Tags, Trash2, Video, X } from "lucide-react";
 import { FilterStat, StatCard, StatusBadge, ViewToggle, type ListView } from "./decor";
-import { card, danger, ErrorText, iconBtn, input, Label, moved, MoveButtons, panel, primary, table, tableWrap, td, th, thead, tr, UploadBox, useAction } from "./ui";
+import { card, danger, ErrorText, FilePicker, iconBtn, input, Label, moved, MoveButtons, panel, primary, table, tableWrap, td, th, thead, tr, uploadAll, useAction } from "./ui";
 
 export type VideoRow = {
   id: string;
@@ -175,6 +175,26 @@ export default function VideosManager({ videos, categories }: { videos: VideoRow
   const shown = videos.filter(filters.find((f) => f.key === status)!.match);
   // Reordering only makes sense while the whole list is on screen.
   const canReorder = shown.length === videos.length;
+  const [files, setFiles] = useState<File[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [addError, setAddError] = useState("");
+  const ready = draft.title.trim() !== "" && files.length > 0;
+
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!ready || adding) return;
+    setAdding(true);
+    setAddError("");
+    const { failures, summary } = await uploadAll(files, { type: "videos" }, (file) => addVideo(draft, file.fileId), setProgress);
+    if (!failures.length) {
+      setDraft(empty);
+      setFiles([]);
+    }
+    setProgress(summary);
+    setAddError(failures.join("\n"));
+    setAdding(false);
+  };
 
   return (
     <>
@@ -185,24 +205,25 @@ export default function VideosManager({ videos, categories }: { videos: VideoRow
         <StatCard icon={Tags} label="Categories in use" value={new Set(videos.map((v) => v.category)).size} />
       </div>
 
-      <div className={`${card} space-y-3`}>
+      <form onSubmit={add} className={`${card} space-y-3`}>
         <h2 className="font-bold">Add a video</h2>
-        <DetailFields value={draft} onChange={setDraft} categories={categories} />
-        {draft.title.trim() ? (
-          <UploadBox
-            target={{ type: "videos" }}
-            accept="video/mp4,video/webm"
-            label="Choose the video file (MP4 or WebM, max 100 MB)"
-            onUploaded={async (file) => {
-              const result = await addVideo(draft, file.fileId);
-              if (!result.error) setDraft(empty);
-              return result;
-            }}
-          />
-        ) : (
-          <p className="text-sm text-slate-500">Enter a title first, then choose the file.</p>
+        <fieldset disabled={adding} className="min-w-0 space-y-3">
+          <DetailFields value={draft} onChange={setDraft} categories={categories} />
+          <FilePicker files={files} onChange={setFiles} accept="video/mp4,video/webm" disabled={adding} label="Choose the video file (MP4 or WebM, max 100 MB)" />
+          <div className="flex flex-wrap items-center gap-3">
+            <button className={primary} disabled={!ready}>
+              {adding ? "Adding..." : "Add video"}
+            </button>
+            {!ready && <span className="text-sm text-slate-500">Enter a title and choose a video file.</span>}
+          </div>
+        </fieldset>
+        {progress && (
+          <p role="status" className="text-xs text-slate-500">
+            {adding ? `${progress}. Please keep this page open.` : progress}
+          </p>
         )}
-      </div>
+        <ErrorText message={addError} />
+      </form>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p role="status" className="text-sm text-slate-500">

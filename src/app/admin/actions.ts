@@ -343,7 +343,7 @@ export async function saveCategory(kind: CategoryKind, key: string | null, label
           kind: k,
           key: freeSlug(name, ["all", ...existing.map((r) => r.key)]).slice(0, 60),
           label: name,
-          sort_order: await edgeOrder(db, "gallery_categories", 1, { kind: k }),
+          sort_order: await edgeOrder(db, "gallery_categories", -1, { kind: k }),
         }),
       );
     }

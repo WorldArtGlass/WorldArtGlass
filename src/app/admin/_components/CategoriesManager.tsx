@@ -62,6 +62,19 @@ export default function CategoriesManager({ kind, heading, categories }: Props) 
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-extrabold text-[#0B1B2B]">{heading}</h2>
+      <form
+        className="flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          run(() => saveCategory(kind, null, label), () => setLabel(""));
+        }}
+      >
+        <input className={input} value={label} required maxLength={60} placeholder="New category name" aria-label="New category name" onChange={(e) => setLabel(e.target.value)} />
+        <button className={primary} disabled={pending}>
+          Add
+        </button>
+      </form>
+      <ErrorText message={error} />
       <div className={tableWrap}>
         <table className={table}>
           <thead className={thead}>
@@ -79,19 +92,6 @@ export default function CategoriesManager({ kind, heading, categories }: Props) 
           </tbody>
         </table>
       </div>
-      <form
-        className="flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          run(() => saveCategory(kind, null, label), () => setLabel(""));
-        }}
-      >
-        <input className={input} value={label} required maxLength={60} placeholder="New category name" aria-label="New category name" onChange={(e) => setLabel(e.target.value)} />
-        <button className={primary} disabled={pending}>
-          Add
-        </button>
-      </form>
-      <ErrorText message={error} />
     </section>
   );
 }
