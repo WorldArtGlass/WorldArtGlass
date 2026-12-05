@@ -3,9 +3,9 @@
 import React, { useState } from "react";
 import { addVideo, deleteVideo, reorder, updateVideo } from "@/app/admin/actions";
 import { videoUrl } from "@/lib/media";
-import { Eye, EyeOff, Pencil, Tags, Trash2, Video, X } from "lucide-react";
-import { FilterStat, StatCard, StatusBadge, ViewToggle, type ListView } from "./decor";
-import { card, danger, ErrorText, FilePicker, iconBtn, input, Label, moved, MoveButtons, panel, primary, table, tableWrap, td, th, thead, tr, uploadAll, useAction } from "./ui";
+import { Eye, EyeOff, Pencil, Plus, Tags, Trash2, Video, X } from "lucide-react";
+import { FilterStat, PageBanner, StatCard, StatusBadge, ViewToggle, type ListView } from "./decor";
+import { danger, ErrorText, FilePicker, iconBtn, input, Label, Modal, moved, MoveButtons, panel, primary, secondary, table, tableWrap, td, th, thead, tr, uploadAll, useAction, type UploadState } from "./ui";
 
 export type VideoRow = {
   id: string;
@@ -176,7 +176,10 @@ export default function VideosManager({ videos, categories }: { videos: VideoRow
   // Reordering only makes sense while the whole list is on screen.
   const canReorder = shown.length === videos.length;
   const [files, setFiles] = useState<File[]>([]);
+  const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [states, setStates] = useState<(UploadState | undefined)[]>([]);
+  const percent = states[0]?.percent ?? 0;
   const [progress, setProgress] = useState("");
   const [addError, setAddError] = useState("");
   const ready = draft.title.trim() !== "" && files.length > 0;
@@ -186,18 +189,40 @@ export default function VideosManager({ videos, categories }: { videos: VideoRow
     if (!ready || adding) return;
     setAdding(true);
     setAddError("");
-    const { failures, summary } = await uploadAll(files, { type: "videos" }, (file) => addVideo(draft, file.fileId), setProgress);
-    if (!failures.length) {
+    setProgress("");
+    setStates([]);
+    const { failures, summary } = await uploadAll(files, { type: "videos" }, (file) => addVideo(draft, file.fileId), setProgress, (index, state) =>
+      setStates((current) => Object.assign([...current], { [index]: state })),
+    );
+    if (failures.length) {
+      // Stays in the popup, with the file still chosen, so it can be retried.
+      setProgress("");
+      setAddError(failures.join("\n"));
+    } else {
       setDraft(empty);
       setFiles([]);
+      setProgress(summary);
+      setOpen(false);
     }
-    setProgress(summary);
-    setAddError(failures.join("\n"));
+    setStates([]);
     setAdding(false);
   };
 
   return (
     <>
+      <PageBanner icon={Video} title="Site" gold="Videos" text="Execution videos shown on the gallery page.">
+        <button
+          type="button"
+          className={primary}
+          onClick={() => {
+            setProgress("");
+            setOpen(true);
+          }}
+        >
+          <Plus className="h-4 w-4" /> New video
+        </button>
+      </PageBanner>
+
       <div role="group" aria-label="Filter by status" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {filters.map((f) => (
           <FilterStat key={f.key} icon={f.icon} label={f.label} value={videos.filter(f.match).length} active={status === f.key} onClick={() => setStatus(f.key)} />
@@ -205,25 +230,54 @@ export default function VideosManager({ videos, categories }: { videos: VideoRow
         <StatCard icon={Tags} label="Categories in use" value={new Set(videos.map((v) => v.category)).size} />
       </div>
 
-      <form onSubmit={add} className={`${card} space-y-3`}>
-        <h2 className="font-bold">Add a video</h2>
-        <fieldset disabled={adding} className="min-w-0 space-y-3">
-          <DetailFields value={draft} onChange={setDraft} categories={categories} />
-          <FilePicker files={files} onChange={setFiles} accept="video/mp4,video/webm" disabled={adding} label="Choose the video file (MP4 or WebM, max 100 MB)" />
-          <div className="flex flex-wrap items-center gap-3">
-            <button className={primary} disabled={!ready}>
-              {adding ? "Adding..." : "Add video"}
-            </button>
-            {!ready && <span className="text-sm text-slate-500">Enter a title and choose a video file.</span>}
-          </div>
-        </fieldset>
-        {progress && (
-          <p role="status" className="text-xs text-slate-500">
-            {adding ? `${progress}. Please keep this page open.` : progress}
-          </p>
-        )}
-        <ErrorText message={addError} />
-      </form>
+      {!open && progress && (
+        <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
+          {progress}
+        </p>
+      )}
+
+      {open && (
+        <Modal title="New video" locked={adding} onClose={() => setOpen(false)}>
+          <form onSubmit={add}>
+            <fieldset disabled={adding} className="min-w-0 space-y-4">
+              <DetailFields value={draft} onChange={setDraft} categories={categories} />
+              <FilePicker
+                wide
+                files={files}
+                states={states}
+                onChange={setFiles}
+                accept="video/mp4,video/webm"
+                disabled={adding}
+                label="Click or drag the video file here (MP4 or WebM, max 100 MB)"
+              />
+              {adding && (
+                <div className="space-y-1">
+                  <p role="status" className="flex justify-between gap-3 text-xs text-slate-600">
+                    <span className="min-w-0 truncate">{progress || "Starting upload..."}</span>
+                    <span className="shrink-0 font-bold">{percent < 100 ? `${percent}%` : "Saving..."}</span>
+                  </p>
+                  <progress className="block h-2 w-full accent-[#D4AF37]" max={100} value={percent} aria-label="Upload progress" />
+                  <p className="text-xs text-slate-500">Please keep this page open.</p>
+                </div>
+              )}
+              <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-4">
+                {!ready && <span className="mr-auto text-sm text-slate-500">Enter a title and choose a video file.</span>}
+                <button type="button" className={secondary} onClick={() => setOpen(false)}>
+                  Cancel
+                </button>
+                <button className={primary} disabled={!ready}>
+                  {adding ? "Adding..." : "Add video"}
+                </button>
+              </div>
+            </fieldset>
+            {addError && (
+              <div className="mt-3">
+                <ErrorText message={addError} />
+              </div>
+            )}
+          </form>
+        </Modal>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p role="status" className="text-sm text-slate-500">

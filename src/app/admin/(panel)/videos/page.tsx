@@ -1,7 +1,5 @@
 import { requireAdmin } from "@/lib/admin/supabase";
 import VideosManager from "@/app/admin/_components/VideosManager";
-import { PageBanner } from "@/app/admin/_components/decor";
-import { Video } from "lucide-react";
 
 export default async function AdminVideosPage() {
   const { supabase } = await requireAdmin();
@@ -15,10 +13,5 @@ export default async function AdminVideosPage() {
   ]);
   if (videos.error || categories.error) throw new Error("Could not load videos.");
 
-  return (
-    <>
-      <PageBanner icon={Video} title="Site" gold="Videos" text="Execution videos shown on the gallery page." />
-      <VideosManager videos={videos.data} categories={categories.data} />
-    </>
-  );
+  return <VideosManager videos={videos.data} categories={categories.data} />;
 }

@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, ImageOff, Images, Pencil, Plus, Search, Trash2, X } from "lucide-react";
+import { Eye, EyeOff, ImageOff, Images, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { addAlbumMedia, createAlbum, deleteAlbum, reorder, updateAlbum } from "@/app/admin/actions";
 import { imageUrl } from "@/lib/media";
 import { FilterStat, PageBanner, StatusBadge, ViewToggle, type ListView } from "./decor";
-import { card, ErrorText, FilePicker, iconBtn, input, Label, moved, MoveButtons, panel, primary, secondary, table, tableWrap, td, th, thead, tr, uploadAll, useAction } from "./ui";
+import { card, ErrorText, FilePicker, iconBtn, input, Label, Modal, moved, MoveButtons, panel, primary, secondary, table, tableWrap, td, th, thead, tr, uploadAll, useAction, type UploadState } from "./ui";
 
 export type AlbumSummary = {
   id: string;
@@ -45,9 +45,12 @@ export default function AlbumList({ albums, categories, startAdding = false }: P
   const [files, setFiles] = useState<File[]>([]);
   const [creating, setCreating] = useState(false);
   const [progress, setProgress] = useState("");
+  const [states, setStates] = useState<(UploadState | undefined)[]>([]);
   const [createError, setCreateError] = useState("");
   // Set when the album was saved but some of its files were not.
   const [partialId, setPartialId] = useState("");
+
+  const overall = files.length ? Math.round(files.reduce((sum, _, i) => sum + (states[i]?.percent ?? 0), 0) / files.length) : 0;
 
   const query = search.trim().toLowerCase();
   const match = filters.find((f) => f.key === status)!.match;
@@ -70,12 +73,15 @@ export default function AlbumList({ albums, categories, startAdding = false }: P
     setCreating(true);
     setCreateError("");
     setPartialId("");
+    setStates([]);
     try {
       const result = await createAlbum({ title, location, category, published: true });
       if (result.error !== undefined) {
         setCreateError(result.error);
       } else {
-        const { failures } = await uploadAll(files, { type: "album", id: result.id }, (file) => addAlbumMedia(result.id, file.fileId), setProgress);
+        const { failures } = await uploadAll(files, { type: "album", id: result.id }, (file) => addAlbumMedia(result.id, file.fileId), setProgress, (index, state) =>
+          setStates((current) => Object.assign([...current], { [index]: state })),
+        );
         // Stays "creating" while the album page opens, so it can't be added twice.
         if (!failures.length) return router.push(`/admin/gallery/${result.id}`);
         // The album exists now: clear the form so a retry doesn't create a copy.
@@ -88,64 +94,82 @@ export default function AlbumList({ albums, categories, startAdding = false }: P
       setCreateError("Could not reach the server. Check your connection and try again.");
     }
     setProgress("");
+    setStates([]);
     setCreating(false);
   };
 
   return (
     <>
       <PageBanner icon={Images} title="Photo" gold="Albums" text="An album shows on the website once it is visible and has a photo or video.">
-        <button type="button" className={primary} disabled={creating} onClick={() => setAdding((value) => !value)}>
-          {adding ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-          {adding ? "Close" : "New album"}
+        <button type="button" className={primary} onClick={() => setAdding(true)}>
+          <Plus className="h-4 w-4" /> New album
         </button>
       </PageBanner>
 
       {adding && (
-        <form onSubmit={create} className={card}>
-          <fieldset disabled={creating} className="min-w-0 space-y-3">
-            <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
-              <Label text="New album title">
-                <input className={input} value={title} required autoFocus maxLength={160} onChange={(e) => setTitle(e.target.value)} />
-              </Label>
-              <Label text="Location">
-                <input className={input} value={location} maxLength={160} onChange={(e) => setLocation(e.target.value)} />
-              </Label>
-              <Label text="Category">
-                <select className={input} value={category} onChange={(e) => setCategory(e.target.value)}>
-                  {categories.map((c) => (
-                    <option key={c.key} value={c.key}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-              </Label>
-            </div>
-            <FilePicker
-              files={files}
-              onChange={setFiles}
-              accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
-              multiple
-              disabled={creating}
-              label="Choose photos / videos for this album (you can select many at once)"
-            />
-            <button className={primary}>{creating ? "Adding..." : "Add album"}</button>
-          </fieldset>
-          {progress && (
-            <p role="status" className="mt-2 text-xs text-slate-500">
-              {progress}. Please keep this page open.
-            </p>
-          )}
-          {createError && (
-            <div className="mt-3 space-y-2">
-              <ErrorText message={createError} />
-              {partialId && (
-                <Link href={`/admin/gallery/${partialId}`} className="text-sm font-semibold underline">
-                  The album was created. Open it to add the remaining files.
-                </Link>
+        <Modal title="New album" locked={creating} onClose={() => setAdding(false)}>
+          <form onSubmit={create}>
+            <fieldset disabled={creating} className="min-w-0 space-y-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <Label text="New album title">
+                    <input className={input} value={title} required autoFocus maxLength={160} placeholder="e.g. Frameless shower cubicle, Jubilee Hills" onChange={(e) => setTitle(e.target.value)} />
+                  </Label>
+                </div>
+                <Label text="Location">
+                  <input className={input} value={location} maxLength={160} onChange={(e) => setLocation(e.target.value)} />
+                </Label>
+                <Label text="Category">
+                  <select className={input} value={category} onChange={(e) => setCategory(e.target.value)}>
+                    {categories.map((c) => (
+                      <option key={c.key} value={c.key}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </Label>
+              </div>
+              <FilePicker
+                wide
+                files={files}
+                states={states}
+                onChange={setFiles}
+                accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                multiple
+                disabled={creating}
+                label="Click or drag photos / videos here (you can select many at once)"
+              />
+              {creating && files.length > 0 && (
+                <div className="space-y-1">
+                  <p role="status" className="flex justify-between gap-3 text-xs text-slate-600">
+                    <span className="min-w-0 truncate">{progress || "Creating album..."}</span>
+                    <span className="shrink-0 font-bold">{overall}%</span>
+                  </p>
+                  <progress className="block h-2 w-full accent-[#D4AF37]" max={100} value={overall} aria-label="Total upload progress" />
+                  <p className="text-xs text-slate-500">Please keep this page open.</p>
+                </div>
               )}
-            </div>
-          )}
-        </form>
+              <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4">
+                <button type="button" className={secondary} onClick={() => setAdding(false)}>
+                  Cancel
+                </button>
+                <button className={primary}>
+                  {creating ? "Adding..." : files.length ? `Add album (${files.length} ${files.length === 1 ? "file" : "files"})` : "Add album"}
+                </button>
+              </div>
+            </fieldset>
+            {createError && (
+              <div className="mt-3 space-y-2">
+                <ErrorText message={createError} />
+                {partialId && (
+                  <Link href={`/admin/gallery/${partialId}`} className="text-sm font-semibold underline">
+                    The album was created. Open it to add the remaining files.
+                  </Link>
+                )}
+              </div>
+            )}
+          </form>
+        </Modal>
       )}
 
       <div role="group" aria-label="Filter by status" className="grid grid-cols-2 gap-3 lg:grid-cols-4">

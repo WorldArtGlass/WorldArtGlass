@@ -76,7 +76,46 @@ export async function compressImage(file: File, maxEdge: number): Promise<File> 
 
 export type Uploaded = { fileId: string; originalBytes: number; storedBytes: number };
 
-export async function uploadFile(file: File, target: UploadTarget): Promise<Uploaded> {
+// Give up when nothing has moved for this long, so an upload can't hang forever.
+const STALL_MS = 90_000;
+
+/** POSTs the form to ImageKit. XMLHttpRequest, because fetch can't report upload progress. */
+function send(form: FormData, onPercent?: (percent: number) => void) {
+  return new Promise<{ ok: boolean; json: { fileId?: string; message?: string } }>((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    let timer: ReturnType<typeof setTimeout>;
+    const watch = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => request.abort(), STALL_MS);
+    };
+    const fail = (reason: string) => () => {
+      clearTimeout(timer);
+      reject(new Error(reason));
+    };
+
+    request.upload.onprogress = (e) => {
+      watch();
+      if (e.lengthComputable) onPercent?.(Math.round((e.loaded / e.total) * 100));
+    };
+    request.upload.onload = watch;
+    request.onload = () => {
+      clearTimeout(timer);
+      let json = {};
+      try {
+        json = JSON.parse(request.responseText);
+      } catch {}
+      resolve({ ok: request.status >= 200 && request.status < 300, json });
+    };
+    request.onerror = fail("could not reach the upload server");
+    request.onabort = fail("upload stopped responding");
+
+    request.open("POST", "https://upload.imagekit.io/api/v2/files/upload");
+    watch();
+    request.send(form);
+  });
+}
+
+export async function uploadFile(file: File, target: UploadTarget, onPercent?: (percent: number) => void): Promise<Uploaded> {
   const isImage = file.type in IMAGE_TYPES;
   if (!isImage && !(file.type in VIDEO_TYPES)) {
     throw new Error(`${file.name}: only JPG, PNG, WebP, MP4 or WebM files are allowed.`);
@@ -100,9 +139,10 @@ export async function uploadFile(file: File, target: UploadTarget): Promise<Uplo
   form.append("token", signed.token);
   for (const [key, value] of Object.entries(signed.params)) form.append(key, value);
 
-  const res = await fetch("https://upload.imagekit.io/api/v2/files/upload", { method: "POST", body: form });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`${file.name}: ${json.message ?? "upload failed"}`);
+  const { ok, json } = await send(form, onPercent).catch((err: Error) => {
+    throw new Error(`${file.name}: ${err.message}`);
+  });
+  if (!ok || !json.fileId) throw new Error(`${file.name}: ${json.message ?? "upload failed"}`);
 
   return { fileId: json.fileId, originalBytes: file.size, storedBytes: prepared.size };
 }
